@@ -101,6 +101,27 @@ h1 em { color: var(--accent); font-style: normal; }
 .button.primary { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .button.primary:hover:not(:disabled) { color: var(--on-accent); background: var(--accent-hover); }
 .button:disabled { opacity: .65; cursor: default; }
+.arrow-up-right {
+  position: relative;
+  display: inline-block;
+  inline-size: .72em;
+  block-size: .72em;
+  vertical-align: 0;
+}
+.arrow-up-right::before, .arrow-up-right::after { content: ""; position: absolute; }
+.arrow-up-right::before {
+  inset: 0 0 auto auto;
+  inline-size: .45em;
+  block-size: .45em;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+}
+.arrow-up-right::after {
+  inset: .35em auto auto -.1em;
+  inline-size: .96em;
+  border-block-start: 1px solid;
+  transform: rotate(-45deg);
+}
 .text-link { display: inline-block; padding-block: .35rem; font-weight: 650; }
 
 .hero-preview { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
