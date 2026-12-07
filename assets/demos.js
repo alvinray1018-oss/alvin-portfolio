@@ -15,7 +15,7 @@ function csvField(value) {
   return '"' + safe.replaceAll('"', '""') + '"';
 }
 
-function downloadCsv(name, rows) {
+function downloadCsv(name, rows, statusId) {
   const content = rows.map((row) => row.map(csvField).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
@@ -24,6 +24,7 @@ function downloadCsv(name, rows) {
   document.body.append(link);
   link.click();
   link.remove();
+  byId(statusId).textContent = `CSV download started: ${name}.`;
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
@@ -43,15 +44,22 @@ function setupCrm() {
   const status = byId("stats");
   let records = seedCrm();
   let removed = 0;
+  let cleaned = false;
 
   function render() {
     preview.replaceChildren();
     for (const record of records.slice(0, 12)) {
       const row = preview.insertRow();
       for (const value of record) writeCell(row, value || "Missing");
+      const badge = document.createElement("span");
+      const hasEmail = Boolean(record[1].trim());
+      badge.className = hasEmail && cleaned ? "pill success" : hasEmail ? "pill" : "pill review";
+      badge.textContent = hasEmail ? (cleaned ? "Cleaned" : "Raw") : "Needs email";
+      row.insertCell().append(badge);
     }
     const missing = records.filter((record) => !record[1].trim()).length;
-    status.textContent = `${records.length} records · ${missing} missing emails · ${removed} duplicates removed`;
+    status.dataset.state = cleaned ? "success" : "ready";
+    status.textContent = `${cleaned ? "Cleanup complete · " : ""}${records.length} records · ${missing} missing emails · ${removed} duplicates removed`;
   }
 
   byId("clean").addEventListener("click", () => {
@@ -68,17 +76,21 @@ function setupCrm() {
       return true;
     });
     removed += before - records.length;
+    cleaned = true;
+    byId("crm-export-status").textContent = "";
     render();
   });
 
   byId("reset").addEventListener("click", () => {
     records = seedCrm();
     removed = 0;
+    cleaned = false;
+    byId("crm-export-status").textContent = "";
     render();
   });
 
   byId("export").addEventListener("click", () => {
-    downloadCsv("crm-records.csv", [["Name", "Email", "Company"], ...records]);
+    downloadCsv("crm-records.csv", [["Name", "Email", "Company"], ...records], "crm-export-status");
   });
 
   render();
@@ -114,6 +126,7 @@ function setupLeads() {
   }
 
   function save() {
+    byId("lead-export-status").textContent = "";
     try {
       localStorage.setItem(leadKey, JSON.stringify(leads));
       storageNote.hidden = true;
@@ -140,11 +153,14 @@ function setupLeads() {
       writeCell(row, money(lead.value));
 
       const select = document.createElement("select");
+      select.className = "stage";
+      select.dataset.stage = lead.status;
       select.setAttribute("aria-label", `Status for ${lead.name}`);
       for (const stage of stages) select.add(new Option(stage, stage));
       select.value = lead.status;
       select.addEventListener("change", () => {
         lead.status = select.value;
+        select.dataset.stage = lead.status;
         save();
         updateTotals();
       });
@@ -193,7 +209,7 @@ function setupLeads() {
     downloadCsv("pipeline.csv", [
       ["Company", "Value", "Status"],
       ...leads.map(({ name, value, status }) => [name, value, status]),
-    ]);
+    ], "lead-export-status");
   });
 
   render();
@@ -235,12 +251,15 @@ function setupReporting() {
     }
   }
 
-  period.addEventListener("change", render);
+  period.addEventListener("change", () => {
+    byId("report-export-status").textContent = "";
+    render();
+  });
   byId("reportexport").addEventListener("click", () => {
     downloadCsv("report.csv", [
       ["Month", "Revenue", "Expenses", "Profit"],
       ...selected().map(([month, revenue, expenses]) => [month, revenue, expenses, revenue - expenses]),
-    ]);
+    ], "report-export-status");
   });
 
   render();

@@ -1,4 +1,4 @@
-ALVIN RAY DAVIS | FRONTEND PROJECTS & OPERATIONS
+ALVIN RAY DAVIS | OPERATIONS & AUTOMATION PORTFOLIO
 
 Live site: https://alvinray1018-oss.github.io/alvin-portfolio/
 
@@ -16,7 +16,8 @@ SMOKE TEST
   then export or reset the pipeline.
 - Reporting: select November and verify $2,000 profit. Export the report CSV.
 - Email triage: analyze the default email and verify High priority and Billing.
-- Review the contact and pricing links, and check the site on a narrow screen.
+- Confirm each Request button fills in the correct service name and starting
+  price in an email draft. Review the contact links and check a narrow screen.
 
 DEPLOY
 Review and merge the pull request when ready. The existing GitHub Pages site
@@ -29,3 +30,7 @@ DEMO DATA
 The demos use fictional data. The email triage demo applies local keyword
 rules. Lead entries use browser storage when available. The contact links open
 the visitor's email application. There is no backend or analytics script.
+
+FONT
+Inter is served locally as a Latin variable WOFF2. The SIL Open Font License
+and copyright notice are in assets/inter-license.txt.
