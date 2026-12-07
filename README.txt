@@ -1,4 +1,4 @@
-ALVIN RAY DAVIS | OPERATIONS & AUTOMATION PORTFOLIO
+ALVIN RAY DAVIS | VIRTUAL ASSISTANT PORTFOLIO
 
 Live site: https://alvinray1018-oss.github.io/alvin-portfolio/
 
@@ -15,8 +15,12 @@ SMOKE TEST
   then export or reset the pipeline.
 - Reporting: select November and verify $2,000 profit. Export the report CSV.
 - Email triage: analyze the default email and verify High priority and Billing.
-- Confirm each Request button fills in the correct service name and starting
-  price in an email draft. Review the contact links and check a narrow screen.
+- Check each Request button scrolls to Contact and selects its hourly or retainer option.
+  Enter sample project details and open a draft. Confirm the subject, price,
+  and entered details appear in your email client. The site sends no email itself.
+- Disable JavaScript and verify the Request buttons still open package-specific
+  email drafts. Check navigation and demo layouts at a narrow screen width.
+- Enable reduced motion and confirm scrolling and feedback remain usable.
 
 DEPLOY
 The GitHub Pages site
@@ -30,6 +34,7 @@ The demos use fictional data. The email triage demo applies local keyword
 rules. Lead entries use browser storage when available. The contact links open
 the visitor's email application. There is no backend or analytics script.
 
-FONT
+FONTS
 Inter is served locally as a Latin variable WOFF2. The SIL Open Font License
-and copyright notice are in assets/inter-license.txt.
+and copyright notice are in assets/inter-license.txt. Instrument Serif and
+Allura are served locally with their licenses in assets/fonts/.
