@@ -1,7 +1,35 @@
-ALVIN RAY DAVIS — PORTFOLIO
-Open index.html in Chrome or Edge. No installation or server required.
-Test each demo: cleanup and CSV export; add/change/remove a lead; change reporting period; analyze a sample email.
-FREE HOSTING: Create a public repository on GitHub, upload index.html to its root, open Settings > Pages, choose Deploy from a branch, main / (root), and Save. Use the URL GitHub displays when published. Alternatively upload the folder to Netlify Drop (app.netlify.com/drop), subject to its current free plan limits.
-Contact links open the visitor's email application; no backend or email submission service is included. LinkedIn URL is supplied from prior conversation; verify it before publishing.
-All demos use fictional data. Email triage is rule-based, not a connected AI agent. Lead data is stored locally when browser storage is available. Do not use confidential client data in public demos.
-Review pricing, copy and public email before publishing. No hosting account has been created or deployment performed.
+ALVIN RAY DAVIS | OPERATIONS & AUTOMATION PORTFOLIO
+
+Live site: https://alvinray1018-oss.github.io/alvin-portfolio/
+
+LOCAL PREVIEW
+Run py -m http.server 8000 (Windows) or python3 -m http.server 8000
+from the repository root. Open http://localhost:8000/. JavaScript modules
+load over HTTP. No build step or dependencies are required.
+
+SMOKE TEST
+- Tab from the top to reveal the skip link. Open and close a demo with Enter.
+- CRM cleanup: run cleanup and verify 273 rows, 11 missing emails, and 27
+  duplicates removed. Run cleanup again, export CSV, then reset to 300 rows.
+- Leads: add a fictional prospect, update its stage, reload, remove it,
+  then export or reset the pipeline.
+- Reporting: select November and verify $2,000 profit. Export the report CSV.
+- Email triage: analyze the default email and verify High priority and Billing.
+- Confirm each Request button fills in the correct service name and starting
+  price in an email draft. Review the contact links and check a narrow screen.
+
+DEPLOY
+The GitHub Pages site
+publishes from main at the repository root. Check the Pages build and deployment
+run under Actions and then visit the live site. Check links, asset loading, and
+demo behavior at the live URL. If the release needs a rollback, revert the merged
+change in a new commit on main and wait for Pages to publish it.
+
+DEMO DATA
+The demos use fictional data. The email triage demo applies local keyword
+rules. Lead entries use browser storage when available. The contact links open
+the visitor's email application. There is no backend or analytics script.
+
+FONT
+Inter is served locally as a Latin variable WOFF2. The SIL Open Font License
+and copyright notice are in assets/inter-license.txt.
