@@ -31,14 +31,14 @@ function updateDraft() {
   const fields = new FormData(inquiry);
   const tier = packageField.selectedOptions[0];
   const name = tier.value;
-  const subject = name ? `${name} package inquiry` : "Portfolio inquiry";
+  const subject = name ? `${name} support inquiry` : "Discovery call request";
   const message = [
     "Hi Alvin,",
     "",
-    name ? `I'm interested in the ${name} package (starting at $${tier.dataset.price} USD).` : "I'd like to discuss a project or role.",
+    name ? `I'm interested in ${tier.textContent.trim()}.` : "I'd like to discuss a project or role.",
     "",
     `Project goal: ${fields.get("goal").trim()}`,
-    `Approximate row count: ${fields.get("rows")}`,
+    `Preferred call time and time zone: ${fields.get("callTime").trim()}`,
     `Preferred deadline: ${fields.get("deadline")}`,
     "",
     "Thanks,",
