@@ -30,16 +30,18 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="wordmark" href="#top"><span class="monogram" aria-hidden="true">AD</span> <span>Alvin Ray Davis<small>Spreadsheet &amp; CRM Support</small></span></a>
-    <nav aria-label="Main">
-      <ul class="nav-list">
-        <li><a href="#work">Projects</a></li>
-        <li><a href="#about">Experience</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a class="nav-contact" href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="wordmark" href="#top"><span class="monogram" aria-hidden="true">AD</span> <span>Alvin Ray Davis<small>Spreadsheet &amp; CRM Support</small></span></a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#about">Experience</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a class="nav-contact" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="main-content" class="wrap" tabindex="-1">
@@ -52,6 +54,12 @@
           <a class="button primary" href="#services">Compare packages <span class="arrow-right" aria-hidden="true"></span></a>
           <a class="button" href="#work">Try work samples</a>
         </div>
+        <ul class="trust-strip" aria-label="Qualifications">
+          <li><span class="icon icon-check" aria-hidden="true"></span>Computer Science graduate</li>
+          <li><span class="icon icon-check" aria-hidden="true"></span>Nearly 2 years in operations &amp; admin</li>
+          <li><span class="icon icon-check" aria-hidden="true"></span>Excel, Google Sheets &amp; CRM</li>
+          <li><span class="icon icon-check" aria-hidden="true"></span>n8n &amp; AI-assisted workflow practice</li>
+        </ul>
       </div>
       <aside class="hero-preview" aria-labelledby="preview-title">
         <div class="preview-header">
@@ -77,13 +85,6 @@
       </aside>
     </section>
 
-    <ul class="trust-strip" aria-label="Qualifications">
-      <li><span class="icon icon-check" aria-hidden="true"></span>CS Graduate</li>
-      <li><span class="icon icon-check" aria-hidden="true"></span>Nearly 2 Years in Ops &amp; Admin</li>
-      <li><span class="icon icon-check" aria-hidden="true"></span>Excel, Google Sheets &amp; CRM</li>
-      <li><span class="icon icon-check" aria-hidden="true"></span>Data cleanup &amp; monthly reporting</li>
-    </ul>
-
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="section-heading">
         <h2 id="work-title">Interactive work samples</h2>
@@ -103,7 +104,7 @@
           <details>
             <summary>Try CRM cleanup</summary>
             <div class="demo">
-              <p class="workspace-heading">Sample records</p>
+              <div class="workspace-heading"><span class="workspace-name">Sample records</span><span class="workspace-badges"><span class="pill workspace-status">Interactive</span><span class="pill workspace-kpi">300 sample records</span></span></div>
               <div class="actions">
                 <button class="button primary" id="clean" type="button" disabled>Run cleanup</button>
                 <button class="button" id="reset" type="button" disabled>Reset sample</button>
@@ -134,7 +135,7 @@
           <details>
             <summary>Try the lead tracker</summary>
             <div class="demo">
-              <p class="workspace-heading">Prospect pipeline</p>
+              <div class="workspace-heading"><span class="workspace-name">Prospect pipeline</span><span class="workspace-badges"><span class="pill workspace-status">Interactive</span><span class="pill workspace-kpi">5 lead stages</span></span></div>
               <form id="leadform">
                 <fieldset id="lead-fields" disabled>
                   <legend>Add a fictional prospect</legend>
@@ -175,7 +176,7 @@
           <details>
             <summary>Try the reporting dashboard</summary>
             <div class="demo">
-              <p class="workspace-heading">Reporting workspace</p>
+              <div class="workspace-heading"><span class="workspace-name">Reporting workspace</span><span class="workspace-badges"><span class="pill workspace-status">Interactive</span><span class="pill workspace-kpi">3 reporting months</span></span></div>
               <label for="period">Reporting period</label>
               <select id="period" disabled>
                 <option value="all">All months</option>
@@ -203,7 +204,7 @@
           <details>
             <summary>Try email triage</summary>
             <div class="demo">
-              <p class="workspace-heading">Message workspace</p>
+              <div class="workspace-heading"><span class="workspace-name">Message workspace</span><span class="workspace-badges"><span class="pill workspace-status">Interactive</span><span class="pill workspace-kpi">Keyword rules</span></span></div>
               <form id="triage-form">
                 <fieldset id="email-fields" disabled>
                   <label for="emailtext">Fictional email</label>
@@ -268,33 +269,52 @@
           <h3>Starter</h3>
           <p class="price">$25 <span>USD</span></p>
           <p>Clean and format up to 300 rows, remove duplicates, and request one revision.</p>
-          <a class="button" href="mailto:alvinrayp.davis@gmail.com?subject=Starter%20package%20inquiry&amp;body=Hi%20Alvin%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20Starter%20package%20%28starting%20at%20%2425%20USD%29.%0D%0A%0D%0AProject%20goal%3A%20%0D%0AApproximate%20row%20count%3A%20%0D%0APreferred%20deadline%3A%20%0D%0A%0D%0AThanks%2C">Request Starter <span class="arrow-right" aria-hidden="true"></span></a>
+          <a class="button" data-package="Starter" href="mailto:alvinrayp.davis@gmail.com?subject=Starter%20package%20inquiry&amp;body=Hi%20Alvin%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20Starter%20package%20%28starting%20at%20%2425%20USD%29.%0D%0A%0D%0AProject%20goal%3A%20%0D%0AApproximate%20row%20count%3A%20%0D%0APreferred%20deadline%3A%20%0D%0A%0D%0AThanks%2C">Request Starter <span class="arrow-right" aria-hidden="true"></span></a>
         </div>
         <div class="card service featured">
           <div class="offer-heading"><h3>Professional</h3><span class="pill featured-label">Includes a dashboard</span></div>
           <p class="price">$65 <span>USD</span></p>
           <p>Organize and categorize up to 1,000 rows, get a summary dashboard, and request up to two revisions.</p>
-          <a class="button primary" href="mailto:alvinrayp.davis@gmail.com?subject=Professional%20package%20inquiry&amp;body=Hi%20Alvin%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20Professional%20package%20%28starting%20at%20%2465%20USD%29.%0D%0A%0D%0AProject%20goal%3A%20%0D%0AApproximate%20row%20count%3A%20%0D%0APreferred%20deadline%3A%20%0D%0A%0D%0AThanks%2C">Request Professional <span class="arrow-right" aria-hidden="true"></span></a>
+          <a class="button primary" data-package="Professional" href="mailto:alvinrayp.davis@gmail.com?subject=Professional%20package%20inquiry&amp;body=Hi%20Alvin%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20Professional%20package%20%28starting%20at%20%2465%20USD%29.%0D%0A%0D%0AProject%20goal%3A%20%0D%0AApproximate%20row%20count%3A%20%0D%0APreferred%20deadline%3A%20%0D%0A%0D%0AThanks%2C">Request Professional <span class="arrow-right" aria-hidden="true"></span></a>
         </div>
         <div class="card service">
           <h3>Business</h3>
           <p class="price">$150 <span>USD</span></p>
           <p>Format up to 2,000 rows for your CRM and get a tracker with documentation on how to use it.</p>
-          <a class="button" href="mailto:alvinrayp.davis@gmail.com?subject=Business%20package%20inquiry&amp;body=Hi%20Alvin%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20Business%20package%20%28starting%20at%20%24150%20USD%29.%0D%0A%0D%0AProject%20goal%3A%20%0D%0AApproximate%20row%20count%3A%20%0D%0APreferred%20deadline%3A%20%0D%0A%0D%0AThanks%2C">Request Business <span class="arrow-right" aria-hidden="true"></span></a>
+          <a class="button" data-package="Business" href="mailto:alvinrayp.davis@gmail.com?subject=Business%20package%20inquiry&amp;body=Hi%20Alvin%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20Business%20package%20%28starting%20at%20%24150%20USD%29.%0D%0A%0D%0AProject%20goal%3A%20%0D%0AApproximate%20row%20count%3A%20%0D%0APreferred%20deadline%3A%20%0D%0A%0D%0AThanks%2C">Request Business <span class="arrow-right" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
 
-    <section class="contact card" id="contact" aria-labelledby="contact-title">
+    <section class="contact card" id="contact" aria-labelledby="contact-title" tabindex="-1">
       <div>
         <h2 id="contact-title">Tell me about your spreadsheet or CRM project</h2>
         <p>Share your approximate row count, deadline, and the result you need: a cleaned file, a dashboard, or CRM-ready data with a tracker. If you’re hiring for a remote role, include the responsibilities and schedule.</p>
         <a class="email-address" href="mailto:alvinrayp.davis@gmail.com">alvinrayp.davis@gmail.com</a>
       </div>
-      <div class="actions">
-        <a class="button primary" href="mailto:alvinrayp.davis@gmail.com?subject=Portfolio%20inquiry">Start an email <span class="arrow-right" aria-hidden="true"></span></a>
-        <a class="button" href="https://www.linkedin.com/in/alvinraydavis/">LinkedIn</a>
-        <a class="button" href="https://www.onlinejobs.ph/jobseekers/info/4142334">OnlineJobs.ph</a>
+      <div class="contact-controls">
+        <div class="actions">
+          <a class="button primary" href="mailto:alvinrayp.davis@gmail.com?subject=Portfolio%20inquiry">Start an email <span class="arrow-right" aria-hidden="true"></span></a>
+          <a class="button" href="https://www.linkedin.com/in/alvinraydavis/">LinkedIn</a>
+          <a class="button" href="https://www.onlinejobs.ph/jobseekers/info/4142334">OnlineJobs.ph</a>
+        </div>
+        <form class="inquiry" id="inquiry" hidden>
+          <label for="package">Package</label>
+          <select id="package" name="package">
+            <option value="">General inquiry</option>
+            <option value="Starter" data-price="25">Starter · $25 USD</option>
+            <option value="Professional" data-price="65">Professional · $65 USD</option>
+            <option value="Business" data-price="150">Business · $150 USD</option>
+          </select>
+          <label for="project-goal">Project goal</label>
+          <textarea id="project-goal" name="goal" rows="3" maxlength="600"></textarea>
+          <div class="inquiry-fields">
+            <div><label for="row-count">Approximate rows</label><input id="row-count" name="rows" type="number" min="1" step="1"></div>
+            <div><label for="project-deadline">Preferred deadline</label><input id="project-deadline" name="deadline" type="date"></div>
+          </div>
+          <p id="inquiry-status" role="status"></p>
+          <a class="button primary" id="inquiry-draft" href="mailto:alvinrayp.davis@gmail.com?subject=Portfolio%20inquiry">Open email draft</a>
+        </form>
       </div>
     </section>
   </main>
