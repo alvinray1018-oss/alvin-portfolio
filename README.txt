@@ -8,14 +8,17 @@ from the repository root. Open http://localhost:8000/. JavaScript modules
 load over HTTP. No build step or dependencies are required.
 
 SMOKE TEST
-- Tab from the top to reveal the skip link. Open and close a demo with Enter.
+- Follow a gallery image directly to its demo. Expand More Sample Works with
+  Enter and check that all four workspaces remain reachable by keyboard.
 - CRM cleanup: run cleanup and verify 273 rows, 11 missing emails, and 27
   duplicates removed. Run cleanup again, export CSV, then reset to 300 rows.
 - Leads: add a fictional prospect, update its stage, reload, remove it,
   then export or reset the pipeline.
 - Reporting: select November and verify $2,000 profit. Export the report CSV.
 - Email triage: analyze the default email and verify High priority and Billing.
-- Check each Request button scrolls to Contact and selects its hourly or retainer option.
+- Check each Request button opens the inquiry form and selects the right offer.
+  Starter is $450 for 10 hours/week, Standard is $850 for 30 hours/week, and
+  Premium is $650 for 20 hours/week. Flexible support starts at $5/hour.
   Enter sample project details and open a draft. Confirm the subject, price,
   and entered details appear in your email client. The site sends no email itself.
 - Disable JavaScript and verify the Request buttons still open package-specific
@@ -23,8 +26,7 @@ SMOKE TEST
 - Enable reduced motion and confirm scrolling and feedback remain usable.
 
 DEPLOY
-The GitHub Pages site
-publishes from main at the repository root. Check the Pages build and deployment
+The GitHub Pages site publishes from main at the repository root. Check the Pages build and deployment
 run under Actions and then visit the live site. Check links, asset loading, and
 demo behavior at the live URL. If the release needs a rollback, revert the merged
 change in a new commit on main and wait for Pages to publish it.
@@ -38,3 +40,11 @@ FONTS
 Inter is served locally as a Latin variable WOFF2. The SIL Open Font License
 and copyright notice are in assets/inter-license.txt. Instrument Serif and
 Allura are served locally with their licenses in assets/fonts/.
+
+VISUAL ASSETS
+The gallery shows screenshots from the four working demos on this site.
+The public portfolio portrait is from Alvin’s OnlineJobs.ph profile.
+Workspace photography used in the backgrounds and laptop mockups:
+https://images.unsplash.com/photo-1497215728101-856f4ea42174
+https://images.unsplash.com/photo-1496181133206-80ce9b88a853
+Platform marks in the tools panel are from the Iconify Logos collection.

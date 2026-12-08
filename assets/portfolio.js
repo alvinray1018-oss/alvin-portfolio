@@ -4,10 +4,13 @@ import { setupLeads } from "./demos/leads.js";
 import { setupReporting } from "./demos/reporting.js";
 import { setupTriage } from "./demos/triage.js";
 
-function openLinkedDemo() {
-  const project = byId(window.location.hash.slice(1));
-  const details = project?.matches(".project") ? project.querySelector("details") : null;
-  if (details) details.open = true;
+function openLinkedDemo(hash = window.location.hash) {
+  const project = byId(hash.slice(1));
+  if (!project?.matches(".project")) return;
+
+  byId("all-samples").open = true;
+  project.querySelector("details").open = true;
+  project.scrollIntoView({ block: "start" });
 }
 
 setupCrm();
@@ -18,10 +21,16 @@ setupTriage();
 for (const id of ["clean", "reset", "export", "lead-fields", "leadexport", "leadreset", "period", "reportexport", "email-fields"]) {
   byId(id).disabled = false;
 }
-window.addEventListener("hashchange", openLinkedDemo);
+window.addEventListener("hashchange", () => openLinkedDemo());
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  if (byId(link.hash.slice(1))?.matches(".project")) {
+    link.addEventListener("click", () => openLinkedDemo(link.hash));
+  }
+}
 openLinkedDemo();
 
 const inquiry = byId("inquiry");
+const inquiryPanel = byId("inquiry-panel");
 const packageField = byId("package");
 const draftLink = byId("inquiry-draft");
 const inquiryStatus = byId("inquiry-status");
@@ -61,15 +70,34 @@ inquiry.addEventListener("submit", (event) => {
   draftLink.click();
 });
 
-for (const link of document.querySelectorAll("[data-package]")) {
-  link.href = "#contact";
+for (const link of document.querySelectorAll("[data-package], #discovery")) {
+  link.href = "#inquiry-panel";
   link.addEventListener("click", () => {
-    packageField.value = link.dataset.package;
+    inquiryPanel.open = true;
+    if (link.dataset.package) packageField.value = link.dataset.package;
     announcePackage();
     updateDraft();
     packageField.focus({ preventScroll: true });
   });
 }
 
+const navLinks = [...document.querySelectorAll(".site-header nav a")];
+const sections = navLinks.map(link => link.hash === "#top" ? document.querySelector(".hero") : byId(link.hash.slice(1)));
+function updateNav() {
+  let active = 0;
+  for (let i = 1; i < sections.length; i++) {
+    if (sections[i].getBoundingClientRect().top <= window.innerHeight / 3) active = i;
+  }
+  navLinks.forEach((link, i) => {
+    if (i === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+const observer = new IntersectionObserver(updateNav, { rootMargin: "0px 0px -67% 0px" });
+sections.forEach(section => observer.observe(section));
+updateNav();
 updateDraft();
 inquiry.hidden = false;
+inquiryPanel.hidden = false;
+if (window.location.hash === "#inquiry-panel") inquiryPanel.open = true;
