@@ -48,3 +48,15 @@ Workspace photography used in the backgrounds and laptop mockups:
 https://images.unsplash.com/photo-1497215728101-856f4ea42174
 https://images.unsplash.com/photo-1496181133206-80ce9b88a853
 Platform marks in the tools panel are from the Iconify Logos collection.
+
+Service catalog photography (Pexels)
+Administrative Support — https://www.pexels.com/photo/5408684/
+Social Media Management — https://www.pexels.com/photo/8886104/
+Email Marketing — https://www.pexels.com/photo/7213105/
+Project Management — https://www.pexels.com/photo/39219906/
+Customer Support — https://www.pexels.com/photo/7709185/
+Lead Generation — https://www.pexels.com/photo/23885854/
+Website Management — https://www.pexels.com/photo/196644/
+Content Writing — https://www.pexels.com/photo/7596910/
+Graphic Design — https://www.pexels.com/photo/23508096/
+Data Entry & Research — https://www.pexels.com/photo/7693224/
