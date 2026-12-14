@@ -74,7 +74,7 @@ for (const link of document.querySelectorAll("[data-package], #discovery")) {
   link.href = "#inquiry-panel";
   link.addEventListener("click", () => {
     inquiryPanel.open = true;
-    if (link.dataset.package) packageField.value = link.dataset.package;
+    if ("package" in link.dataset) packageField.value = link.dataset.package;
     announcePackage();
     updateDraft();
     packageField.focus({ preventScroll: true });

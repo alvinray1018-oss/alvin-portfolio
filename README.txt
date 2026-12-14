@@ -16,10 +16,11 @@ SMOKE TEST
   then export or reset the pipeline.
 - Reporting: select November and verify $2,000 profit. Export the report CSV.
 - Email triage: analyze the default email and verify High priority and Billing.
-- Check each Request button opens the inquiry form and selects the right offer.
-  Starter is $450 for 10 hours/week, Standard is $850 for 30 hours/week, and
-  Premium is $650 for 20 hours/week. Flexible support starts at $5/hour.
-  Enter sample project details and open a draft. Confirm the subject, price,
+- Check each "Ask about" button opens the inquiry form and selects the right
+  option: Part-time (up to 20 hours/week), Full-time (40 hours/week), or
+  Project-based. The discovery call button selects General inquiry. The site
+  shows no prices; rates are agreed on the discovery call.
+  Enter sample project details and open a draft. Confirm the subject, option,
   and entered details appear in your email client. The site sends no email itself.
 - Disable JavaScript and verify the Request buttons still open package-specific
   email drafts. Check navigation and demo layouts at a narrow screen width.
