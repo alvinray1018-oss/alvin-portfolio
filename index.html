@@ -24,10 +24,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/styles.css?v=pinboard-3">
+  <link rel="stylesheet" href="./assets/styles.css?v=bento-4">
   <script>document.documentElement.classList.add("js")</script>
   <script type="module" src="./assets/portfolio.js"></script>
   <script type="module" src="./assets/gallery.js"></script>
+  <script type="module" src="./assets/clock.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -590,19 +591,6 @@
       </ol>
     </section>
 
-    <section class="tools band" aria-labelledby="tools-title">
-      <div class="section-intro">
-        <h2 id="tools-title"><span class="hl">Tools I use</span></h2>
-        <p>Where I’m still learning a tool, I say so.</p>
-      </div>
-      <dl class="tool-groups">
-        <div><dt>Office and data</dt><dd>Google Workspace, Microsoft Office, Excel, Google Sheets</dd></div>
-        <div><dt>Communication and social</dt><dd>Gmail, Canva, Facebook, Instagram, TikTok</dd></div>
-        <div><dt>AI</dt><dd>ChatGPT, Claude, Gemini</dd></div>
-        <div><dt>Learning now</dt><dd>n8n, Python, Notion, Loom</dd></div>
-      </dl>
-    </section>
-
     <section class="engage" id="work-with-me" aria-labelledby="engage-title">
       <div class="section-intro">
         <h2 id="engage-title"><span class="hl">Ways to work together</span></h2>
@@ -630,13 +618,54 @@
       </div>
     </section>
 
-    <section class="about band" aria-labelledby="about-title">
-      <div class="about-photo"><img src="./assets/alvin-ray-davis.webp" width="250" height="250" loading="lazy" alt="Alvin Ray Davis"></div>
-      <div>
-        <h2 id="about-title"><span class="hl">About me</span></h2>
-        <p>I’m Alvin Ray Davis from Bacoor, Cavite. I studied Computer Science, then spent nearly two years on the phones and in the records: customer calls at Alorica, account follow-ups at DF Financial Corporation, and social media and office work for the House of Representatives Care Program.</p>
-        <p>That work taught me to keep a queue moving, write things down, and close the loop with every customer. I take ownership of the tasks I’m given and see them through.</p>
-        <p>Now I’m learning n8n so that the repetitive parts of a client’s week can run on their own, while I focus on the work that needs a person.</p>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="section-intro">
+        <h2 id="about-title"><span class="hl">About me at a glance</span></h2>
+      </div>
+      <div class="bento">
+        <article class="tile tile-intro">
+          <img src="./assets/alvin-ray-davis.webp" width="250" height="250" loading="lazy" alt="Alvin Ray Davis">
+          <div>
+            <h3>Hi, I’m Alvin Ray Davis</h3>
+            <p>I studied Computer Science, then spent nearly two years on the phones and in the records. That work taught me to keep a queue moving, write things down, and close the loop with every customer. I take ownership of the tasks I’m given and see them through.</p>
+            <p>Now I’m learning n8n so that the repetitive parts of a client’s week can run on their own, while I focus on the work that needs a person.</p>
+          </div>
+        </article>
+
+        <article class="tile tile-place">
+          <h3>Bacoor, Cavite, Philippines</h3>
+          <p class="clock"><b id="ph-time">PHT</b><span>UTC+8. I work your US business day.</span></p>
+        </article>
+
+        <article class="tile tile-cta">
+          <p class="hero-badge"><span class="dot" aria-hidden="true"></span>Available for new clients</p>
+          <h3>Have tasks to hand off?</h3>
+          <a class="btn btn-marker btn-small" href="#contact">Book a call</a>
+        </article>
+
+        <article class="tile tile-learn">
+          <h3>Learning now</h3>
+          <ul class="chips"><li>n8n</li><li>Python</li><li>Notion</li><li>Loom</li></ul>
+        </article>
+
+        <article class="tile tile-where">
+          <h3>Where I’ve worked</h3>
+          <ul class="where-list">
+            <li><b>DF Financial Corporation</b><span>Operations: calls, SMS follow-ups, account records</span></li>
+            <li><b>House of Representatives Care Program</b><span>Social media and office work</span></li>
+            <li><b>Alorica</b><span>Customer service</span></li>
+            <li><b>Cavite State University</b><span>BS Computer Science</span></li>
+          </ul>
+        </article>
+
+        <article class="tile tile-tools">
+          <h3>Tools I use</h3>
+          <dl class="tool-rows">
+            <div><dt>Office and data</dt><dd><ul class="chips"><li>Google Workspace</li><li>Microsoft Office</li><li>Excel</li><li>Google Sheets</li></ul></dd></div>
+            <div><dt>Communication and social</dt><dd><ul class="chips"><li>Gmail</li><li>Canva</li><li>Facebook</li><li>Instagram</li><li>TikTok</li></ul></dd></div>
+            <div><dt>AI</dt><dd><ul class="chips"><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul></dd></div>
+          </dl>
+        </article>
       </div>
     </section>
 
