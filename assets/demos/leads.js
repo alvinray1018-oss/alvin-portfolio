@@ -25,7 +25,7 @@ const validDate = (value) => value === "" || /^\d{4}-\d{2}-\d{2}$/.test(value);
 export function setupLeads() {
   const form = byId("leadform");
   const company = byId("company");
-  const contact = byId("contact");
+  const contact = byId("lead-contact");
   const value = byId("value");
   const nextDate = byId("followup-date");
   const rows = byId("leads");

@@ -1,6 +1,6 @@
 import { byId, reduceMotion } from "./demos/shared.js";
 import { setupCrm } from "./demos/crm.js";
-import { setupLeads } from "./demos/leads.js";
+import { setupLeads } from "./demos/leads.js?v=ops-2";
 import { setupReporting } from "./demos/reporting.js";
 import { setupEmail } from "./demos/email.js";
 import { setupIntake } from "./demos/intake.js";
