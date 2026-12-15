@@ -45,3 +45,6 @@ assets/inter-license.txt). Bricolage Grotesque loads from Google Fonts.
 IMAGES
 The portrait is from Alvin's OnlineJobs.ph profile. The social card
 (assets/social-card.png) was made from the site's own colors and type.
+- Ad designs: six ads show in a 3-column grid on desktop. Selecting one opens
+  a larger view; Escape or the yellow close button closes it and returns focus.
+- FAQ: each question opens and closes. "How I work" shows three steps.
