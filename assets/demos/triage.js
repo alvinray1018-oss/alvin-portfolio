@@ -1,45 +1,22 @@
-import { byId } from "./shared.js";
-
-/* Keyword rules that stand in for the AI step of the email workflow. */
+/* Keyword rules that stand in for the AI step in the browser demo.
+   The downloadable n8n workflow sends the email to Google Gemini instead. */
 export function classifyEmail(message) {
-  const urgent = /\b(?:urgent|asap|deadline|tomorrow|today)\b/i.test(message);
-  const billing = /\b(?:invoices?|payments?|billing|refunds?)\b/i.test(message);
-  const scheduling = /\b(?:meetings?|calls?|schedul(?:e|ed|es|ing)|appointments?|reschedul\w*)\b/i.test(message);
-  let category = "General";
-  let topic = "your request";
-  if (billing) {
-    category = "Billing";
-    topic = "the billing details";
-  } else if (scheduling) {
-    category = "Scheduling";
-    topic = "the scheduling request";
+  const text = String(message);
+  const urgent = /\b(?:urgent|asap|deadline|tomorrow|today|immediately)\b/i.test(text);
+  const rules = [
+    ["Billing", /\b(?:invoices?|payments?|billing|refunds?|charged?|receipts?)\b/i, "the billing details"],
+    ["Support", /\b(?:sign in|log ?in|password|error|broken|not working|can['’]?t|issue|problem)\b/i, "the issue you reported"],
+    ["Scheduling", /\b(?:meetings?|calls?|schedul\w*|reschedul\w*|appointments?)\b/i, "the scheduling request"],
+    ["Sales", /\b(?:quotes?|quotation|pricing|prices?|proposal|interested|rates?)\b/i, "your inquiry"],
+  ];
+  const match = rules.find(([, pattern]) => pattern.test(text));
+  if (!match) {
+    return { category: "Needs review", priority: urgent ? "High" : "Normal", reply: "Thank you for reaching out. Could you share a few more details so I can point you to the right person?" };
   }
-  const timing = urgent ? "as soon as possible" : "with an update";
+  const [category, , topic] = match;
   return {
-    priority: urgent ? "High" : "Normal",
     category,
-    reply: `Thank you for your message. I will review ${topic} and follow up ${timing}.`,
+    priority: urgent ? "High" : "Normal",
+    reply: `Thank you for your message. I’m looking into ${topic} and will follow up ${urgent ? "as soon as possible today" : "within one business day"}.`,
   };
-}
-
-export function setupTriage() {
-  const input = byId("emailtext");
-  const output = byId("triageout");
-
-  input.addEventListener("input", () => {
-    input.setCustomValidity("");
-    output.textContent = "";
-  });
-
-  byId("triage-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const message = input.value.trim();
-    if (!message) {
-      input.setCustomValidity("Enter a fictional email to analyze.");
-      input.reportValidity();
-      return;
-    }
-    const result = classifyEmail(message);
-    output.textContent = `Priority: ${result.priority} · Category: ${result.category} · Suggested draft: ${result.reply}`;
-  });
 }

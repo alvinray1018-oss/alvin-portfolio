@@ -25,3 +25,19 @@ export function downloadCsv(name, rows, statusId) {
   byId(statusId).textContent = `CSV download started: ${name}.`;
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+export const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+export const wait = (ms) => new Promise((resolve) => setTimeout(resolve, reduceMotion.matches ? 0 : ms));
+
+/* Workflow nodes: clear every run state. */
+export function resetNodes(nodes) {
+  for (const node of nodes) node.classList.remove("running", "done", "error", "warn", "skipped");
+}
+
+/* Add one line to a run log. state: "ok", "warn" or "error". */
+export function logLine(list, text, state = "ok") {
+  const line = document.createElement("li");
+  line.dataset.state = state;
+  line.textContent = text;
+  list.append(line);
+}

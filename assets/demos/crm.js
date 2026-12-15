@@ -31,7 +31,9 @@ export function setupCrm() {
     }
     const missing = records.filter((record) => !record[1].trim()).length;
     status.dataset.state = cleaned ? "success" : "ready";
-    status.textContent = `${cleaned ? "Cleanup complete · " : ""}${records.length} records · ${missing} missing emails · ${removed} duplicates removed`;
+    status.textContent = cleaned
+      ? `Cleanup complete. Before: 300 records. After: ${records.length} records, ${removed} duplicates removed, ${missing} flagged for a missing email.`
+      : `${records.length} raw records. ${missing} have no email. Run the cleanup to fix formatting and remove duplicates.`;
   }
 
   byId("clean").addEventListener("click", () => {
