@@ -516,7 +516,7 @@ footer { padding: 1.5rem var(--gutter); background: var(--night); color: #8fa0b8
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   padding-inline: .06em;
 }
-.contact .hl, .ads .hl { background-image: linear-gradient(#f4e04de6, #f4e04de6); background-size: 100% .2em; }
+.contact .hl, .ads .hl { background-size: 100% .2em; }
 
 /* Reading progress */
 .scroll-progress { display: none; }
@@ -548,7 +548,7 @@ footer { padding: 1.5rem var(--gutter); background: var(--night); color: #8fa0b8
 .ad-card::before {
   content: ""; position: absolute; z-index: 2; top: -.75rem; left: 50%;
   width: 5.5rem; height: 1.55rem; translate: -50% 0; rotate: calc(var(--tilt) * -2.5);
-  background: #f4e04dc7; box-shadow: 0 .2rem .4rem -.2rem #0006;
+  background: color-mix(in srgb, var(--marker) 78%, transparent); box-shadow: 0 .2rem .4rem -.2rem #0006;
   clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
   transition: rotate .45s var(--ease);
 }
