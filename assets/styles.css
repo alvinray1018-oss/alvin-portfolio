@@ -433,7 +433,7 @@ textarea { resize: vertical; }
   .timeline > li::before { animation: draw linear both; animation-timeline: view(); animation-range: entry 40% cover 60%; }
   .timeline > li > div { animation: slide-in linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
   @keyframes draw { from { transform: scaleY(0); } }
-  @keyframes slide-in { from { opacity: 0; transform: translateX(1.5rem); } }
+  @keyframes slide-in { from { opacity: 0; transform: translateY(1.5rem); } }
 }
 
 /* Tools */
