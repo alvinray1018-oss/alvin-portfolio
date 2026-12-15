@@ -155,6 +155,79 @@
           </div>
         </article>
 
+        <article class="project" id="gmail-triage" data-service="automation inbox" aria-labelledby="gmail-triage-title">
+          <h3 id="gmail-triage-title">AI Gmail triage</h3>
+          <p>Route sales, support, and billing emails to Gmail labels, with a review queue for unclear messages.</p>
+          <details>
+            <summary>Try the demo</summary>
+            <div class="demo" data-automation-demo="gmail-triage">
+              <p class="notice">Preview simulates routing with fictional emails.</p>
+              <div class="workflow-controls">
+                <label for="gmail-triage-sample">Sample
+                  <select id="gmail-triage-sample">
+                    <option value="0">Request a quote</option>
+                    <option value="1">Report an issue</option>
+                    <option value="2">Ask about an invoice</option>
+                    <option value="3">Send a vague inquiry</option>
+                  </select>
+                </label>
+                <button class="button primary" type="button" disabled>Run sample</button>
+              </div>
+              <p data-demo-input></p>
+              <dl aria-live="polite" data-demo-result></dl>
+            </div>
+          </details>
+          <p><a class="text-link" href="./workflows/gmail-triage.json" download>Download n8n workflow</a></p>
+        </article>
+
+        <article class="project" id="lead-intake" data-service="automation data" aria-labelledby="lead-intake-title">
+          <h3 id="lead-intake-title">Lead intake to Google Sheets</h3>
+          <p>Normalize incoming leads, match them by email, and flag incomplete records for review.</p>
+          <details>
+            <summary>Try the demo</summary>
+            <div class="demo" data-automation-demo="lead-intake">
+              <p class="notice">Preview uses fictional records stored in this page session.</p>
+              <div class="workflow-controls">
+                <label for="lead-intake-sample">Sample
+                  <select id="lead-intake-sample">
+                    <option value="0">New lead</option>
+                    <option value="1">Existing lead with updated company</option>
+                    <option value="2">Lead missing company</option>
+                    <option value="3">Invalid email</option>
+                  </select>
+                </label>
+                <button class="button primary" type="button" disabled>Process lead</button>
+              </div>
+              <p data-demo-input></p>
+              <dl aria-live="polite" data-demo-result></dl>
+            </div>
+          </details>
+          <p><a class="text-link" href="./workflows/lead-intake.json" download>Download n8n workflow</a></p>
+        </article>
+
+        <article class="project" id="content-repurposing" data-service="automation social" aria-labelledby="content-repurposing-title">
+          <h3 id="content-repurposing-title">Content repurposing with review</h3>
+          <p>Turn source material into three draft formats and queue them for approval.</p>
+          <details>
+            <summary>Try the demo</summary>
+            <div class="demo" data-automation-demo="content-repurposing">
+              <p class="notice">Preview uses prepared drafts from fictional source material.</p>
+              <div class="workflow-controls">
+                <label for="content-repurposing-sample">Sample
+                  <select id="content-repurposing-sample">
+                    <option value="0">Project kickoff checklist</option>
+                    <option value="1">Client reporting routine</option>
+                  </select>
+                </label>
+                <button class="button primary" type="button" disabled>Preview drafts</button>
+              </div>
+              <p data-demo-input></p>
+              <dl aria-live="polite" data-demo-result></dl>
+            </div>
+          </details>
+          <p><a class="text-link" href="./workflows/content-repurposing.json" download>Download n8n workflow</a></p>
+        </article>
+
         <article class="project" id="crm-cleanup" data-service="data" aria-labelledby="crm-title">
           <div class="preview preview-crm" aria-hidden="true"><i></i><i class="dup"></i><i></i><i class="dup"></i><i></i><i class="miss"></i></div>
           <h3 id="crm-title">CRM data cleanup</h3>
@@ -502,5 +575,91 @@
   <footer>
     <p>Alvin Ray Davis, admin and operations virtual assistant. Bacoor, Cavite, Philippines.</p>
   </footer>
+  <script>
+(() => {
+  const emails = [
+    ["Website quotation", "Could you send a quote for a five-page website?", "AI-Sales"],
+    ["Account access", "I’m an existing customer and can’t sign in.", "AI-Support"],
+    ["Duplicate charge", "My invoice was charged twice. Please check.", "AI-Billing"],
+    ["Quick question", "Can we talk?", "AI-Review"]
+  ];
+  const leads = [
+    {email:" AVA@EXAMPLE.COM ",name:"Ava Cruz",company:"Fable Studio"},
+    {email:"jules@example.com",name:"Jules Tan",company:"Northline Creative"},
+    {email:"mika@example.com",name:"Mika Reyes",company:""},
+    {email:"invalid-email",name:"Sam Lee",company:"Daybreak"}
+  ];
+  const records = new Map([["jules@example.com",{company:"Northline Media"}]]);
+  const sources = [
+    {
+      source:"Before kickoff, confirm the scope, assign one owner to each task, and agree on a first review date.",
+      linkedin:"Start a project with three shared decisions: what’s in scope, who owns each task, and when the first review happens. Put them in the kickoff notes so everyone can refer back.",
+      instagram:"Save this kickoff checklist: confirm the scope, assign task owners, set the first review date.",
+      script:"Before your next kickoff ends, check three things. What are we delivering? Who owns each task? When will we review the first pass? Write all three in the kickoff notes."
+    },
+    {
+      source:"On Fridays, send clients a short update covering work completed, open blockers, and next week’s priorities.",
+      linkedin:"Keep Friday client updates easy to scan. List completed work, flag blockers that need a decision, and share next week’s priorities.",
+      instagram:"Friday client update: completed work, open blockers, next week’s priorities. Three sections and you’re done.",
+      script:"Need a format for your Friday client update? Start with what got done, call out anything blocked, and finish with next week’s priorities."
+    }
+  ];
+  for (const demo of document.querySelectorAll("[data-automation-demo]")) {
+    const select = demo.querySelector("select");
+    const button = demo.querySelector("button");
+    const preview = demo.querySelector("[data-demo-input]");
+    const result = demo.querySelector("[data-demo-result]");
+    const kind = demo.dataset.automationDemo;
+    const show = (rows) => {
+      result.replaceChildren();
+      for (const [label,value] of rows) {
+        const term = document.createElement("dt");
+        const detail = document.createElement("dd");
+        term.textContent = label;
+        detail.textContent = value;
+        result.append(term,detail);
+      }
+    };
+    const updatePreview = () => {
+      const i = Number(select.value);
+      result.replaceChildren();
+      if (kind === "gmail-triage") preview.textContent = emails[i].slice(0,2).join(" — ");
+      if (kind === "lead-intake") {
+        const lead = leads[i];
+        preview.textContent = [lead.name, lead.email, lead.company || "Company missing"].join(" · ");
+      }
+      if (kind === "content-repurposing") preview.textContent = sources[i].source;
+    };
+    button.addEventListener("click", () => {
+      const i = Number(select.value);
+      if (kind === "gmail-triage") {
+        const label = emails[i][2];
+        show([["Gmail label",label],["Next step",label === "AI-Review" ? "Review manually" : "Open the matching inbox queue"]]);
+      }
+      if (kind === "lead-intake") {
+        const lead = leads[i];
+        const email = lead.email.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          show([["Result","Rejected — valid email required"]]);
+          return;
+        }
+        const previous = records.get(email);
+        const status = lead.name && lead.company ? "New" : "Needs review";
+        records.set(email,{...lead,email,status});
+        show([["Sheets action",previous ? "Updated existing row" : "Added a new row"],
+          ["Email",email],["Previous company",previous?.company || "—"],
+          ["Company",lead.company || "—"],["Status",status],["Sample rows",String(records.size)]]);
+      }
+      if (kind === "content-repurposing") {
+        const {linkedin,instagram,script} = sources[i];
+        show([["Review status","Pending review"],["LinkedIn",linkedin],["Instagram",instagram],["Short video script",script]]);
+      }
+    });
+    select.addEventListener("change", updatePreview);
+    updatePreview();
+    button.disabled = false;
+  }
+})();
+  </script>
 </body>
 </html>
