@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/styles.css?v=portfolio-refresh">
   <script>document.documentElement.classList.add("js")</script>
   <script type="module" src="./assets/portfolio.js"></script>
   <script type="module" src="./assets/gallery.js"></script>
@@ -137,6 +137,94 @@
       <p class="filter-count" id="filter-count" role="status"></p>
 
       <div class="project-grid">
+        <article class="project automation-card" id="gmail-triage" data-service="automation inbox" aria-labelledby="gmail-triage-title">
+          <div class="automation-preview" aria-hidden="true">
+            <div><span>New email</span><b>Quote request</b></div>
+            <span class="automation-arrow">→</span>
+            <div><span>Gmail label</span><b>Sales</b></div>
+          </div>
+          <h3 id="gmail-triage-title">AI Gmail triage</h3>
+          <p>Route sales, support, and billing emails to Gmail labels, with a review queue for unclear messages.</p>
+          <details>
+            <summary>Try the demo</summary>
+            <div class="demo" data-automation-demo="gmail-triage">
+              <p class="notice">Preview simulates routing with fictional emails.</p>
+              <div class="workflow-controls">
+                <label for="gmail-triage-sample">Sample
+                  <select id="gmail-triage-sample">
+                    <option value="0">Request a quote</option>
+                    <option value="1">Report an issue</option>
+                    <option value="2">Ask about an invoice</option>
+                    <option value="3">Send a vague inquiry</option>
+                  </select>
+                </label>
+                <button class="button primary" type="button" disabled>Run sample</button>
+              </div>
+              <p data-demo-input></p>
+              <dl aria-live="polite" data-demo-result></dl>
+            </div>
+          </details>
+          <p><a class="text-link" href="./workflows/gmail-triage.json" download>Download n8n workflow</a></p>
+        </article>
+
+        <article class="project automation-card" id="lead-intake" data-service="automation data" aria-labelledby="lead-intake-title">
+          <div class="automation-preview" aria-hidden="true">
+            <div><span>Website form</span><b>New inquiry</b></div>
+            <span class="automation-arrow">→</span>
+            <div><span>Google Sheets</span><b>Row updated</b></div>
+          </div>
+          <h3 id="lead-intake-title">Lead intake to Google Sheets</h3>
+          <p>Normalize incoming leads, match them by email, and flag incomplete records for review.</p>
+          <details>
+            <summary>Try the demo</summary>
+            <div class="demo" data-automation-demo="lead-intake">
+              <p class="notice">Preview uses fictional records stored in this page session.</p>
+              <div class="workflow-controls">
+                <label for="lead-intake-sample">Sample
+                  <select id="lead-intake-sample">
+                    <option value="0">New lead</option>
+                    <option value="1">Existing lead with updated company</option>
+                    <option value="2">Lead missing company</option>
+                    <option value="3">Invalid email</option>
+                  </select>
+                </label>
+                <button class="button primary" type="button" disabled>Process lead</button>
+              </div>
+              <p data-demo-input></p>
+              <dl aria-live="polite" data-demo-result></dl>
+            </div>
+          </details>
+          <p><a class="text-link" href="./workflows/lead-intake.json" download>Download n8n workflow</a></p>
+        </article>
+
+        <article class="project automation-card" id="content-repurposing" data-service="automation social" aria-labelledby="content-repurposing-title">
+          <div class="automation-preview" aria-hidden="true">
+            <div><span>Source notes</span><b>Client update</b></div>
+            <span class="automation-arrow">→</span>
+            <div><span>Review queue</span><b>3 drafts</b></div>
+          </div>
+          <h3 id="content-repurposing-title">Content repurposing with review</h3>
+          <p>Turn source material into three draft formats and queue them for approval.</p>
+          <details>
+            <summary>Try the demo</summary>
+            <div class="demo" data-automation-demo="content-repurposing">
+              <p class="notice">Preview uses prepared drafts from fictional source material.</p>
+              <div class="workflow-controls">
+                <label for="content-repurposing-sample">Sample
+                  <select id="content-repurposing-sample">
+                    <option value="0">Project kickoff checklist</option>
+                    <option value="1">Client reporting routine</option>
+                  </select>
+                </label>
+                <button class="button primary" type="button" disabled>Preview drafts</button>
+              </div>
+              <p data-demo-input></p>
+              <dl aria-live="polite" data-demo-result></dl>
+            </div>
+          </details>
+          <p><a class="text-link" href="./workflows/content-repurposing.json" download>Download n8n workflow</a></p>
+        </article>
+
         <article class="project project-feature" id="workflow-run" data-service="automation inbox" aria-labelledby="workflow-title">
           <div class="feature-copy">
             <h3 id="workflow-title">Email workflow, step by step</h3>
@@ -163,79 +251,6 @@
             <p class="notice" id="workflow-preview"></p>
             <ol class="workflow-log" id="workflow-log" aria-live="polite" aria-label="Workflow output"></ol>
           </div>
-        </article>
-
-        <article class="project" id="gmail-triage" data-service="automation inbox" aria-labelledby="gmail-triage-title">
-          <h3 id="gmail-triage-title">AI Gmail triage</h3>
-          <p>Route sales, support, and billing emails to Gmail labels, with a review queue for unclear messages.</p>
-          <details>
-            <summary>Try the demo</summary>
-            <div class="demo" data-automation-demo="gmail-triage">
-              <p class="notice">Preview simulates routing with fictional emails.</p>
-              <div class="workflow-controls">
-                <label for="gmail-triage-sample">Sample
-                  <select id="gmail-triage-sample">
-                    <option value="0">Request a quote</option>
-                    <option value="1">Report an issue</option>
-                    <option value="2">Ask about an invoice</option>
-                    <option value="3">Send a vague inquiry</option>
-                  </select>
-                </label>
-                <button class="button primary" type="button" disabled>Run sample</button>
-              </div>
-              <p data-demo-input></p>
-              <dl aria-live="polite" data-demo-result></dl>
-            </div>
-          </details>
-          <p><a class="text-link" href="./workflows/gmail-triage.json" download>Download n8n workflow</a></p>
-        </article>
-
-        <article class="project" id="lead-intake" data-service="automation data" aria-labelledby="lead-intake-title">
-          <h3 id="lead-intake-title">Lead intake to Google Sheets</h3>
-          <p>Normalize incoming leads, match them by email, and flag incomplete records for review.</p>
-          <details>
-            <summary>Try the demo</summary>
-            <div class="demo" data-automation-demo="lead-intake">
-              <p class="notice">Preview uses fictional records stored in this page session.</p>
-              <div class="workflow-controls">
-                <label for="lead-intake-sample">Sample
-                  <select id="lead-intake-sample">
-                    <option value="0">New lead</option>
-                    <option value="1">Existing lead with updated company</option>
-                    <option value="2">Lead missing company</option>
-                    <option value="3">Invalid email</option>
-                  </select>
-                </label>
-                <button class="button primary" type="button" disabled>Process lead</button>
-              </div>
-              <p data-demo-input></p>
-              <dl aria-live="polite" data-demo-result></dl>
-            </div>
-          </details>
-          <p><a class="text-link" href="./workflows/lead-intake.json" download>Download n8n workflow</a></p>
-        </article>
-
-        <article class="project" id="content-repurposing" data-service="automation social" aria-labelledby="content-repurposing-title">
-          <h3 id="content-repurposing-title">Content repurposing with review</h3>
-          <p>Turn source material into three draft formats and queue them for approval.</p>
-          <details>
-            <summary>Try the demo</summary>
-            <div class="demo" data-automation-demo="content-repurposing">
-              <p class="notice">Preview uses prepared drafts from fictional source material.</p>
-              <div class="workflow-controls">
-                <label for="content-repurposing-sample">Sample
-                  <select id="content-repurposing-sample">
-                    <option value="0">Project kickoff checklist</option>
-                    <option value="1">Client reporting routine</option>
-                  </select>
-                </label>
-                <button class="button primary" type="button" disabled>Preview drafts</button>
-              </div>
-              <p data-demo-input></p>
-              <dl aria-live="polite" data-demo-result></dl>
-            </div>
-          </details>
-          <p><a class="text-link" href="./workflows/content-repurposing.json" download>Download n8n workflow</a></p>
         </article>
 
         <article class="project" id="crm-cleanup" data-service="data" aria-labelledby="crm-title">
