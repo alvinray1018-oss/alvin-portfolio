@@ -1,0 +1,117 @@
+{
+  "name": "Lead intake to Google Sheets",
+  "nodes": [
+    {
+      "name": "Receive Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-lead-intake",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "portfolio-lead-intake",
+      "id": "lead-intake-1",
+      "position": [
+        0,
+        390
+      ]
+    },
+    {
+      "name": "Normalize Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const body = $json.body ?? {};\nconst clean = (value,max) => typeof value === 'string' ? value.trim().slice(0,max) : '';\nconst email = clean(body.email,254).toLowerCase();\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) throw new Error('A valid lead email is required');\nconst name = clean(body.name,120);\nconst company = clean(body.company,120);\nreturn {json:{email,name,company,source:clean(body.source,100)||'Website',status:name&&company?'New':'Needs review'}};"
+      },
+      "id": "lead-intake-2",
+      "position": [
+        245,
+        390
+      ]
+    },
+    {
+      "name": "Write to Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "lead-intake-3",
+      "position": [
+        490,
+        390
+      ]
+    },
+    {
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Setup\n1. Assign a Header Auth credential to Receive Lead (for example, `X-Workflow-Key` with a unique secret). Keep it on the server sending the request.\n2. Create a Leads sheet with row 1 headers `email`, `name`, `company`, `source`, `status`.\n3. Connect Sheets OAuth and select the document/tab. Confirm Append or Update Row matches on `email`, and Cell Format is Let n8n format (RAW).\n4. POST JSON `{\"email\":\" LEAD@example.com \",\"name\":\"Ava Cruz\",\"company\":\"Fable Studio\",\"source\":\"Website\"}` to the test URL. Execute again with the same email and a changed company. Check for one updated row.\n5. Process webhooks serially when a strict unique key is required. Sheets does not enforce database-level uniqueness. Submissions replace the mapped fields.",
+        "width": 680,
+        "height": 340
+      },
+      "id": "lead-intake-setup",
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Receive Lead": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Lead": {
+      "main": [
+        [
+          {
+            "node": "Write to Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
