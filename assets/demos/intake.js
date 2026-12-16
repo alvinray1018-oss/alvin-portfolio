@@ -42,6 +42,13 @@ export function setupIntake() {
     for (const key of Object.keys(fields)) fields[key].value = sample[key];
     resetNodes(nodes);
     log.replaceChildren();
+    byId("intake-inspect").hidden = true;
+  }
+
+  function showIo(input, output) {
+    byId("intake-in").textContent = JSON.stringify(input, null, 2);
+    byId("intake-out").textContent = JSON.stringify(output, null, 2);
+    byId("intake-inspect").hidden = false;
   }
 
   async function step(index, text, state = "ok") {
@@ -58,6 +65,7 @@ export function setupIntake() {
     run.disabled = pick.disabled = true;
     resetNodes(nodes);
     log.replaceChildren();
+    byId("intake-inspect").hidden = true;
 
     const raw = { name: fields.name.value, email: fields.email.value, company: fields.company.value };
     const lead = { name: clean(raw.name, 120), email: clean(raw.email, 254).toLowerCase(), company: clean(raw.company, 120) };
@@ -66,6 +74,7 @@ export function setupIntake() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
       await step(2, "Stopped: a valid email is required. In n8n this run fails and shows in the execution list, so nothing bad reaches the sheet.", "error");
       for (const node of nodes.slice(3)) node.classList.add("skipped");
+      showIo(raw, { error: "A valid lead email is required.", received: raw.email, sheetChanged: false });
     } else {
       const status = lead.name && lead.company ? "New" : "Needs review";
       await step(2, status === "New" ? "Email format is valid." : "Email is valid, but the name or company is missing, so it is marked Needs review.", status === "New" ? "ok" : "warn");
@@ -75,6 +84,7 @@ export function setupIntake() {
       else rows.push({ ...lead, status });
       lastEmail = lead.email;
       await step(4, existing ? "Updated the existing row. No duplicate created." : `Added a new row. The sheet now has ${rows.length} leads.`);
+      showIo(raw, { action: existing ? "updated" : "appended", row: { ...lead, status }, sheetRows: rows.length });
       render();
     }
     busy = false;

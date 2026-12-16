@@ -18,7 +18,33 @@ export function setupFollowUps() {
   const body = byId("tickets");
   const summary = byId("followup-summary");
   const draft = byId("followup-draft");
+  const filter = byId("followup-filter");
+  const detail = byId("ticket-detail");
   let tickets = SAMPLE.map((ticket) => ({ ...ticket }));
+  let current = null;
+
+  function showDetail(ticket) {
+    current = ticket;
+    detail.replaceChildren();
+    if (!ticket) {
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = "Select a customer to see the details.";
+      detail.append(p);
+      return;
+    }
+    const h = document.createElement("h4");
+    h.textContent = ticket.customer;
+    const dl = document.createElement("dl");
+    for (const [term, value] of [["Request", ticket.issue], ["Last reply", ago(ticket.last)], ["Status", isDue(ticket) ? "Needs a follow-up today" : ticket.status], ["Priority", isDue(ticket) ? (ticket.last >= 4 ? "High, waited 4+ days" : "Normal, waited 2+ days") : "No action needed"]]) {
+      const dt = document.createElement("dt");
+      dt.textContent = term;
+      const dd = document.createElement("dd");
+      dd.textContent = value;
+      dl.append(dt, dd);
+    }
+    detail.append(h, dl);
+  }
 
   function button(label, onClick, primary) {
     const element = document.createElement("button");
@@ -30,13 +56,18 @@ export function setupFollowUps() {
   }
 
   function render() {
-    const ordered = [...tickets].sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || (a.status === "Resolved") - (b.status === "Resolved") || b.last - a.last);
+    const shown = tickets.filter((ticket) => filter.value === "all" || (filter.value === "due" ? isDue(ticket) : filter.value === "open" ? ticket.status === "Open" : ticket.status === "Resolved"));
+    const ordered = [...shown].sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || (a.status === "Resolved") - (b.status === "Resolved") || b.last - a.last);
     body.replaceChildren(...ordered.map((ticket) => {
       const row = document.createElement("tr");
       if (isDue(ticket)) row.className = "due";
+      if (ticket === current) row.classList.add("selected");
       const who = row.insertCell();
-      const name = document.createElement("b");
+      const name = document.createElement("button");
+      name.type = "button";
+      name.className = "link-btn";
       name.textContent = ticket.customer;
+      name.addEventListener("click", () => { showDetail(ticket); render(); });
       const issue = document.createElement("span");
       issue.textContent = ticket.issue;
       who.append(name, issue);
@@ -54,6 +85,7 @@ export function setupFollowUps() {
           draft.textContent = `Draft for ${ticket.customer}: Hi ${first}, I’m following up on your message about this: ${ticket.issue.toLowerCase()}. Here is where things stand, and I’ll update you again within one business day. Is there anything else you need from us?`;
           ticket.last = 0;
           ticket.status = "Open";
+          showDetail(ticket);
           render();
         }, true));
       }
@@ -61,12 +93,20 @@ export function setupFollowUps() {
         actions.append(button("Mark resolved", () => {
           ticket.status = "Resolved";
           draft.textContent = `${ticket.customer}’s request is closed.`;
+          showDetail(ticket);
           render();
         }));
       }
       return row;
     }));
 
+    if (!ordered.length) {
+      const row = body.insertRow();
+      row.className = "empty";
+      const cell = row.insertCell();
+      cell.colSpan = 4;
+      cell.textContent = "No requests in this view.";
+    }
     const open = tickets.filter((ticket) => ticket.status === "Open").length;
     const due = tickets.filter(isDue).length;
     const resolved = tickets.length - open;
@@ -78,8 +118,12 @@ export function setupFollowUps() {
   byId("followup-reset").addEventListener("click", () => {
     tickets = SAMPLE.map((ticket) => ({ ...ticket }));
     draft.textContent = "";
+    filter.value = "all";
+    showDetail(null);
     render();
   });
+  filter.addEventListener("change", render);
 
   render();
+  for (const id of ["followup-reset", "followup-filter"]) byId(id).disabled = false;
 }

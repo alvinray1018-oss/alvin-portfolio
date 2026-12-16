@@ -1,5 +1,5 @@
 import { byId, logLine, resetNodes, wait, writeCell } from "./shared.js";
-import { classifyEmail } from "./triage.js";
+import { classifyEmail } from "./triage.js?v=premium-2";
 
 const SAMPLES = [
   { from: "Grace, Brightside Dental", subject: "Invoice for November", body: "Hi, can you send the November invoice by tomorrow? Our accountant needs it urgently." },
@@ -37,6 +37,7 @@ export function setupEmail() {
     resetNodes(nodes);
     log.replaceChildren();
     approval.hidden = true;
+    byId("email-inspect").hidden = true;
     currentRow = null;
   }
 
@@ -92,6 +93,9 @@ export function setupEmail() {
     }
     draft.value = result.reply;
     approval.hidden = false;
+    byId("email-in").textContent = JSON.stringify({ from, subject, body }, null, 2);
+    byId("email-out").textContent = JSON.stringify({ category: result.category, priority: result.priority, loggedRow: { from, subject, category: result.category, priority: result.priority, status: "Waiting for approval" }, draft: { body: result.reply, sent: false } }, null, 2);
+    byId("email-inspect").hidden = false;
     busy = false;
     run.disabled = pick.disabled = text.disabled = false;
     run.textContent = "Run another email";

@@ -5,7 +5,7 @@ export function classifyEmail(message) {
   const urgent = /\b(?:urgent|asap|deadline|tomorrow|today|immediately)\b/i.test(text);
   const rules = [
     ["Billing", /\b(?:invoices?|payments?|billing|refunds?|charged?|receipts?)\b/i, "the billing details"],
-    ["Support", /\b(?:sign in|log ?in|password|error|broken|not working|can['’]?t|issue|problem)\b/i, "the issue you reported"],
+    ["Support", /\b(?:sign in|log ?in|password|error|broken|damaged|replacement|not working|can['’]?t|issue|problem)\b/i, "the issue you reported"],
     ["Scheduling", /\b(?:meetings?|calls?|schedul\w*|reschedul\w*|appointments?)\b/i, "the scheduling request"],
     ["Sales", /\b(?:quotes?|quotation|pricing|prices?|proposal|interested|rates?)\b/i, "your inquiry"],
   ];

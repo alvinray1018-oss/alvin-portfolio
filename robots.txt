@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alvinray1018-oss.github.io/alvin-portfolio/sitemap.xml
