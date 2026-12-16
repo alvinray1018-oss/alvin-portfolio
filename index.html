@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070a10">
+  <meta name="theme-color" content="#05070b">
   <meta name="color-scheme" content="dark">
   <title>Alvin Ray Davis | Operations &amp; Workflow Automation</title>
   <meta name="description" content="Philippines-based operations professional helping businesses manage CRM records, organize reporting, coordinate follow-ups, and develop practical workflow automations with n8n.">
@@ -27,7 +27,8 @@
   <meta name="twitter:description" content="CRM records, reporting, follow-ups and practical n8n workflow automation.">
   <meta name="twitter:image" content="https://alvinray1018-oss.github.io/alvin-portfolio/assets/social-card.png">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/styles.css?v=premium-2">
+  <link rel="preload" href="./assets/cinematic/portrait-cutout.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/styles.css?v=cine-2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,7 +45,7 @@
   }
   </script>
   <script>document.documentElement.classList.add("js")</script>
-  <script type="module" src="./assets/portfolio.js?v=premium-2"></script>
+  <script type="module" src="./assets/portfolio.js?v=cine-2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -77,26 +78,85 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="availability"><span class="dot" aria-hidden="true"></span>Available for remote opportunities</p>
-        <p class="role">Business operations &amp; automation</p>
-        <h1 id="hero-title"><span>I organize operations.</span> <span class="h1-second">I automate repetitive work.</span></h1>
-        <p class="lede">I’m Alvin, a Computer Science graduate with nearly two years of operations and customer service experience. I help businesses manage customer records, organize follow-ups, simplify reporting, and build practical workflow automations.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">Explore my work</a>
-          <a class="btn btn-ghost" href="#contact">Let’s work together</a>
-        </div>
-        <ul class="trust-list" aria-label="At a glance">
-          <li><b>Nearly 2 years</b><span>professional experience</span></li>
-          <li><b>BS Computer Science</b><span>Cavite State University</span></li>
-          <li><b>Philippines-based</b><span>UTC+8, remote</span></li>
-          <li><b>US business hours</b><span>available</span></li>
-        </ul>
-      </div>
+    <!-- Cinematic hero: real HTML text over layered visuals. Scroll drives the scenes (see assets/cinematic.js). -->
+    <section class="cine" id="top" aria-labelledby="hero-title">
+      <div class="cine-stage">
+        <div class="cine-light" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="grid"></i></div>
+        <canvas class="cine-canvas" id="cine-canvas" aria-hidden="true" hidden></canvas>
+        <figure class="cine-portrait" id="cine-portrait">
+          <img src="./assets/cinematic/portrait-cutout.webp" width="500" height="500" alt="Alvin Ray Davis in a navy blazer and white shirt" fetchpriority="high" decoding="async">
+        </figure>
 
+        <!-- Scene 3: messages become records -->
+        <div class="cine-records" aria-hidden="true">
+          <span class="rec" style="--x:-34;--y:-30;--r:-9">billing q? — dan.cole@GMAIL.com</span>
+          <span class="rec" style="--x:24;--y:-38;--r:7">call me back pls (grace)</span>
+          <span class="rec" style="--x:-40;--y:18;--r:5">lead: northline, no email</span>
+          <span class="rec" style="--x:30;--y:26;--r:-6">re: re: re: schedule?</span>
+          <span class="rec" style="--x:-8;--y:40;--r:10">invoice nov ???</span>
+          <ol class="rec-table">
+            <li><b>Dan Cole</b><span>Billing</span><em>Updated</em></li>
+            <li><b>Grace Lim</b><span>Support</span><em>New</em></li>
+            <li><b>Northline Media</b><span>Sales</span><em class="warn">Needs email</em></li>
+            <li><b>Ben Ortiz</b><span>Scheduling</span><em>Follow-up</em></li>
+          </ol>
+        </div>
+
+        <!-- Scene 4: workflow -->
+        <svg class="cine-flow" viewBox="0 0 600 220" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+          <path class="flow-path" id="cine-path" d="M40 110 C120 110 120 50 200 50 S280 110 300 110 S380 170 420 170 S520 110 560 110" pathLength="1"/>
+          <g class="flow-nodes">
+            <g style="--i:0"><rect x="10" y="90" width="60" height="40" rx="9"/><text x="40" y="114">Form</text></g>
+            <g style="--i:1"><rect x="168" y="30" width="64" height="40" rx="9"/><text x="200" y="54">Clean</text></g>
+            <g style="--i:2"><rect x="266" y="90" width="68" height="40" rx="9"/><text x="300" y="114">Check</text></g>
+            <g style="--i:3"><rect x="386" y="150" width="68" height="40" rx="9"/><text x="420" y="174">Sheet</text></g>
+            <g style="--i:4"><rect x="520" y="90" width="80" height="40" rx="9"/><text x="560" y="114">Follow-up</text></g>
+          </g>
+          <circle class="flow-packet" id="cine-packet" r="6" cx="40" cy="110"/>
+        </svg>
+
+        <div class="cine-copy">
+          <p class="cine-hey"><span class="dot" aria-hidden="true"></span>Hey, I’m Alvin.</p>
+          <h1 id="hero-title" class="cine-title"><span>Operations</span> <span>&amp; Automation.</span></h1>
+          <p class="cine-lede">I help businesses organize their data, manage daily operations, and automate repetitive work.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">Explore my work</a>
+            <a class="btn btn-ghost" href="#contact">Let’s connect</a>
+          </div>
+        </div>
+
+        <div class="cine-captions" aria-hidden="true">
+          <p class="cap cap-2"><small>The human behind the systems</small>Every system starts with a person who knows how the work really runs.</p>
+          <p class="cap cap-3"><small>Operations</small>Scattered messages become structured records.</p>
+          <p class="cap cap-4"><small>Automation</small>Repeated steps become a workflow that runs the same way every time.</p>
+          <p class="cap cap-5"><small>Your turn</small>Try a working version below.</p>
+        </div>
+
+        <ul class="cine-cards" aria-label="At a glance">
+          <li><b>Nearly 2 years</b><span>Professional experience</span></li>
+          <li><b>BS Computer Science</b><span>Cavite State University</span></li>
+          <li><b>Operations + Automation</b><span>Professional focus</span></li>
+          <li><b><i class="dot" aria-hidden="true"></i>Available</b><span>Remote, US business hours</span></li>
+        </ul>
+
+        <nav class="cine-strip" aria-label="Services">
+          <a href="#svc-ops"><i>01</i>Business Operations</a>
+          <a href="#svc-crm"><i>02</i>CRM Management</a>
+          <a href="#svc-data"><i>03</i>Data Reporting</a>
+          <a href="#svc-auto"><i>04</i>Workflow Automation</a>
+        </nav>
+        <a class="cine-skip" href="#console"><span>Skip intro</span><i aria-hidden="true"></i></a>
+        <div class="cine-progress" aria-hidden="true"><span id="cine-bar"></span></div>
+      </div>
+    </section>
+
+    <!-- Interactive operations console (moved out of the hero) -->
+    <section class="section console" id="console" aria-labelledby="console-title">
+      <div class="section-head console-head">
+        <p class="kicker">Live demo, sample data</p>
+        <h2 id="console-title">Watch an inbox become an organized queue.</h2>
+        <p>Three fictional inquiries go through the same steps I set up for real teams: capture, validate, de-duplicate, record, follow up. Press Run, or step in with Pause and Replay.</p>
+      </div>
       <!-- Interactive operations control panel -->
       <div class="panel" id="ops-panel" aria-labelledby="panel-title">
         <div class="panel-bar">
@@ -191,7 +251,7 @@
         <p>Four areas of work. Each one comes with a small working preview and a link to a fuller sample.</p>
       </div>
       <div class="bento">
-        <article class="svc svc-ops" aria-labelledby="svc-ops-title">
+        <article class="svc svc-ops" id="svc-ops" aria-labelledby="svc-ops-title">
           <div class="svc-copy">
             <h3 id="svc-ops-title">Business operations</h3>
             <p class="svc-problem">Requests, meetings and admin tasks scatter across inboxes and chats, and some slip.</p>
@@ -210,7 +270,7 @@
           </div>
         </article>
 
-        <article class="svc svc-crm" aria-labelledby="svc-crm-title">
+        <article class="svc svc-crm" id="svc-crm" aria-labelledby="svc-crm-title">
           <div class="svc-copy">
             <h3 id="svc-crm-title">CRM &amp; lead management</h3>
             <p class="svc-problem">Leads live in notes and inboxes, so nobody knows which deals are open.</p>
@@ -230,7 +290,7 @@
           </div>
         </article>
 
-        <article class="svc svc-data" aria-labelledby="svc-data-title">
+        <article class="svc svc-data" id="svc-data" aria-labelledby="svc-data-title">
           <div class="svc-copy">
             <h3 id="svc-data-title">Data management &amp; reporting</h3>
             <p class="svc-problem">Raw rows in five spreadsheets, and the monthly numbers get rebuilt by hand.</p>
@@ -248,7 +308,7 @@
           </div>
         </article>
 
-        <article class="svc svc-auto" aria-labelledby="svc-auto-title">
+        <article class="svc svc-auto" id="svc-auto" aria-labelledby="svc-auto-title">
           <div class="svc-copy">
             <h3 id="svc-auto-title">Workflow automation</h3>
             <p class="svc-problem">The same copy-paste steps run every day, by hand.</p>
@@ -284,7 +344,7 @@
 
       <div class="project-grid">
 
-        <article class="project" id="crm-cleanup" data-service="crm data" aria-labelledby="crm-title">
+        <article class="project" id="crm-cleanup" data-num="01" data-service="crm data" aria-labelledby="crm-title">
           <header class="project-head">
             <ul class="tags"><li class="tag tag-demo">Interactive demo</li></ul>
             <h3 id="crm-title">CRM data cleanup</h3>
@@ -349,7 +409,7 @@
           <p class="project-foot"><button class="copy-link" type="button" data-copy-hash="crm-cleanup">Copy link to this demo</button><a class="text-link" href="#case-crm">Read the case study</a></p>
         </article>
 
-        <article class="project" id="lead-pipeline" data-service="crm ops" aria-labelledby="lead-title">
+        <article class="project" id="lead-pipeline" data-num="02" data-service="crm ops" aria-labelledby="lead-title">
           <header class="project-head">
             <ul class="tags"><li class="tag tag-demo">Interactive demo</li><li class="tag">Saves in your browser</li></ul>
             <h3 id="lead-title">Lead management pipeline</h3>
@@ -404,7 +464,7 @@
           <p class="project-foot"><button class="copy-link" type="button" data-copy-hash="lead-pipeline">Copy link to this demo</button></p>
         </article>
 
-        <article class="project" id="reporting-dashboard" data-service="data" aria-labelledby="report-title">
+        <article class="project" id="reporting-dashboard" data-num="03" data-service="data" aria-labelledby="report-title">
           <header class="project-head">
             <ul class="tags"><li class="tag tag-demo">Interactive demo</li></ul>
             <h3 id="report-title">Business reporting dashboard</h3>
@@ -446,7 +506,7 @@
           <p class="project-foot"><button class="copy-link" type="button" data-copy-hash="reporting-dashboard">Copy link to this demo</button></p>
         </article>
 
-        <article class="project project-wide" id="email-management" data-service="ops automation" aria-labelledby="email-title">
+        <article class="project project-wide" id="email-management" data-num="04" data-service="ops automation" aria-labelledby="email-title">
           <header class="project-head">
             <ul class="tags"><li class="tag tag-sim">Browser simulation</li><li class="tag tag-n8n">n8n workflow download</li></ul>
             <h3 id="email-title">AI-assisted email management</h3>
@@ -510,7 +570,7 @@
           <p class="project-foot"><a class="text-link download" href="./workflows/gmail-triage.json" download>Download the n8n workflow (Gmail labels)</a><button class="copy-link" type="button" data-copy-hash="email-management">Copy link to this demo</button><a class="text-link" href="#case-email">Read the case study</a></p>
         </article>
 
-        <article class="project" id="lead-intake" data-service="crm automation" aria-labelledby="intake-title">
+        <article class="project" id="lead-intake" data-num="05" data-service="crm automation" aria-labelledby="intake-title">
           <header class="project-head">
             <ul class="tags"><li class="tag tag-sim">Browser simulation</li><li class="tag tag-n8n">n8n workflow download</li></ul>
             <h3 id="intake-title">Automated lead intake</h3>
@@ -573,7 +633,7 @@
           <p class="project-foot"><a class="text-link download" href="./workflows/lead-intake.json" download>Download the n8n workflow</a><button class="copy-link" type="button" data-copy-hash="lead-intake">Copy link to this demo</button><a class="text-link" href="#case-intake">Read the case study</a></p>
         </article>
 
-        <article class="project" id="follow-ups" data-service="ops crm" aria-labelledby="followup-title">
+        <article class="project" id="follow-ups" data-num="06" data-service="ops crm" aria-labelledby="followup-title">
           <header class="project-head">
             <ul class="tags"><li class="tag tag-demo">Interactive demo</li></ul>
             <h3 id="followup-title">Customer follow-up system</h3>
@@ -619,7 +679,7 @@
           <p class="project-foot"><button class="copy-link" type="button" data-copy-hash="follow-ups">Copy link to this demo</button></p>
         </article>
 
-        <article class="project" id="meeting-scheduler" data-service="ops" aria-labelledby="schedule-title">
+        <article class="project" id="meeting-scheduler" data-num="07" data-service="ops" aria-labelledby="schedule-title">
           <header class="project-head">
             <ul class="tags"><li class="tag tag-demo">Interactive demo</li><li class="tag">No calendar connected</li></ul>
             <h3 id="schedule-title">Meeting scheduler</h3>
@@ -673,6 +733,7 @@
     <!-- Automation Lab -->
     <section class="section lab" id="automation" aria-labelledby="lab-title">
       <div class="section-head">
+        <p class="kicker">The technical side</p>
         <h2 id="lab-title">Automation Lab</h2>
         <p>A workflow playground modeled on node-based tools like n8n. Pick a workflow and a scenario, run it, or step through one node at a time. Select any node to inspect the data that went in and came out. Every output is computed from the sample input on this page; nothing connects to a live account.</p>
       </div>

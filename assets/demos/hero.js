@@ -204,6 +204,13 @@ export function setupHero() {
   reset();
   for (const button of Object.values(buttons)) button.disabled = false;
   syncButtons();
-  // Start once on load, unless the visitor prefers reduced motion.
-  if (!reduceMotion.matches) setTimeout(() => { if (!playing && !finished && stepIndex === 0) run(); }, 900);
+  // Start once, the first time the console is on screen, unless the visitor prefers reduced motion.
+  if (!reduceMotion.matches && "IntersectionObserver" in window) {
+    const starter = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      starter.disconnect();
+      setTimeout(() => { if (!playing && !finished && stepIndex === 0) run(); }, 500);
+    }, { threshold: 0.4 });
+    starter.observe(panel);
+  }
 }

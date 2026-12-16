@@ -1,14 +1,15 @@
 import { byId, reduceMotion } from "./demos/shared.js";
-import { setupHero } from "./demos/hero.js?v=premium-2";
-import { setupBeforeAfter } from "./demos/beforeafter.js?v=premium-2";
-import { setupCrm } from "./demos/crm.js?v=premium-2";
-import { setupLeads } from "./demos/leads.js?v=premium-2";
-import { setupReporting, SAMPLE_MONTHS } from "./demos/reporting.js?v=premium-2";
-import { setupEmail } from "./demos/email.js?v=premium-2";
-import { setupIntake } from "./demos/intake.js?v=premium-2";
-import { setupScheduler } from "./demos/scheduler.js?v=premium-2";
-import { setupFollowUps } from "./demos/followups.js?v=premium-2";
-import { setupLab } from "./demos/lab.js?v=premium-2";
+import { setupHero } from "./demos/hero.js?v=cine-2";
+import { setupCinematic } from "./cinematic.js?v=cine-2";
+import { setupBeforeAfter } from "./demos/beforeafter.js?v=cine-2";
+import { setupCrm } from "./demos/crm.js?v=cine-2";
+import { setupLeads } from "./demos/leads.js?v=cine-2";
+import { setupReporting, SAMPLE_MONTHS } from "./demos/reporting.js?v=cine-2";
+import { setupEmail } from "./demos/email.js?v=cine-2";
+import { setupIntake } from "./demos/intake.js?v=cine-2";
+import { setupScheduler } from "./demos/scheduler.js?v=cine-2";
+import { setupFollowUps } from "./demos/followups.js?v=cine-2";
+import { setupLab } from "./demos/lab.js?v=cine-2";
 
 const canWatch = "IntersectionObserver" in window;
 
@@ -52,7 +53,7 @@ function setupActiveNav() {
   const links = new Map([...document.querySelectorAll("#site-nav a")].map((link) => [link.hash.slice(1), link]));
   const indicator = document.querySelector(".nav-indicator");
   const nav = byId("site-nav");
-  const sectionFor = { transform: "top", "case-studies": "automation", tools: "experience", process: "experience", faq: "contact" };
+  const sectionFor = { console: "top", transform: "top", "case-studies": "automation", tools: "experience", process: "experience", faq: "contact" };
   let currentLink = null;
 
   function moveIndicator() {
@@ -108,7 +109,7 @@ function setupReveal() {
 /* Pause decorative loops while they are off screen. */
 function setupOffscreenPause() {
   if (!canWatch) return;
-  for (const el of document.querySelectorAll(".svc-auto, .hero")) {
+  for (const el of document.querySelectorAll(".svc-auto, .cine")) {
     new IntersectionObserver(([entry]) => el.classList.toggle("offscreen", !entry.isIntersecting)).observe(el);
   }
 }
@@ -242,7 +243,7 @@ function setupPalette(lab) {
   const input = byId("palette-input");
   const list = byId("palette-list");
   const items = [
-    ["Home", "Section", "#top"], ["Before and after", "Section", "#transform"], ["Services", "Section", "#services"],
+    ["Home", "Section", "#top"], ["Operations console demo", "Demo", "#console"], ["Before and after", "Section", "#transform"], ["Services", "Section", "#services"],
     ["Work samples", "Section", "#work"], ["Automation Lab", "Section", "#automation"], ["Case studies", "Section", "#case-studies"],
     ["Experience", "Section", "#experience"], ["Tools", "Section", "#tools"], ["How I work", "Section", "#process"], ["Contact", "Section", "#contact"],
     ["CRM data cleanup", "Demo", "#crm-cleanup"], ["Lead management pipeline", "Demo", "#lead-pipeline"], ["Business reporting dashboard", "Demo", "#reporting-dashboard"],
@@ -381,6 +382,7 @@ function setupInquiry() {
 /* ---------- Start ---------- */
 safely("header", setupHeader);
 safely("navigation", setupActiveNav);
+safely("cinematic", setupCinematic);
 safely("hero", setupHero);
 safely("before-after", setupBeforeAfter);
 safely("services", setupServicePreviews);
