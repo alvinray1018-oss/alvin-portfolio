@@ -1,24 +1,38 @@
 /*
- * Cinematic hero.
+ * Cinematic hero, driven by scroll.
  *
  * The hero is a tall section with a sticky stage. Scroll progress through the
- * section (0 to 1) drives five scenes by setting CSS custom properties on the
- * stage; the CSS does the drawing. All text and buttons are real HTML.
+ * section (0 to 1) picks a frame of Alvin's approved portrait video, drawn on a
+ * <canvas>, and sets CSS custom properties that the stylesheet uses to stage the
+ * text, cards and workflow line. Scrolling back reverses everything; when the
+ * scroll stops, the frame stops. The video never plays on its own.
  *
- * Image sequence: when assets/cinematic/manifest.json lists frames, they are
- * drawn on a <canvas> in place of the layered portrait, with the frame picked
- * from scroll progress. Without frames (the current state) nothing is loaded
- * and the layered portrait is used. See assets/cinematic/README.txt.
+ * Frames come from assets/cinematic/manifest.json. The poster (frame 1) is in
+ * the HTML, so the hero is complete before any frame loads. Phones get a
+ * lighter, square-cropped set. Reduced motion, Save-Data and low-memory
+ * devices keep the still poster and load no frames.
  */
 import { reduceMotion } from "./demos/shared.js";
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const ramp = (p, a, b) => clamp((p - a) / (b - a));
-/* Visible between a and b, fading in and out over `fade`. */
-const window01 = (p, a, b, fade = 0.05) => Math.min(ramp(p, a, a + fade), 1 - ramp(p, b - fade, b));
+const band = (p, a, b, fade = 0.06) => Math.min(ramp(p, a, a + fade), 1 - ramp(p, b - fade, b));
 
-/* Scene timeline, in scroll progress. Kept short so recruiters reach the work fast. */
-const SCENES = { copyOut: [0.16, 0.26], cap2: [0.2, 0.42], cap3: [0.4, 0.63], cap4: [0.61, 0.84], cap5: [0.84, 1.01] };
+/* Scroll progress -> position in the video. The head turn sits between 25% and 50% of the scroll. */
+function videoTime(p, keys) {
+  for (let i = 1; i < keys.length; i += 1) {
+    const [p0, v0] = keys[i - 1];
+    const [p1, v1] = keys[i];
+    if (p <= p1) return v0 + (v1 - v0) * ramp(p, p0, p1);
+  }
+  return keys[keys.length - 1][1];
+}
+
+function lowPowerDevice() {
+  const memory = navigator.deviceMemory;
+  const cores = navigator.hardwareConcurrency;
+  return navigator.connection?.saveData === true || (memory && memory <= 2) || (cores && cores <= 2);
+}
 
 export function setupCinematic() {
   const section = document.getElementById("top");
@@ -31,95 +45,106 @@ export function setupCinematic() {
   const bar = document.getElementById("cine-bar");
   const pathLength = path?.getTotalLength?.() ?? 0;
 
-  const wide = window.matchMedia("(min-width: 64rem) and (min-height: 36rem)");
+  const desktop = window.matchMedia("(min-width: 64rem) and (min-height: 36rem)");
+  const tallPhone = window.matchMedia("(max-width: 63.99rem) and (min-height: 44rem)");
+  const lowPower = lowPowerDevice();
   let scrollMode = false;
-  let frame = 0;
+  let raf = 0;
   let lastP = -1;
   const sequence = createSequence(stage);
 
   function setMode() {
-    scrollMode = wide.matches && !reduceMotion.matches;
+    scrollMode = !reduceMotion.matches && !lowPower && (desktop.matches || tallPhone.matches);
     section.classList.toggle("is-scroll", scrollMode);
+    section.classList.toggle("is-still", !scrollMode);
+    if (scrollMode) sequence.start(desktop.matches ? "desktop" : "mobile").then(() => { lastP = -1; requestUpdate(); });
     lastP = -1;
-    if (!scrollMode) apply(0);
-    requestUpdate();
+    apply(scrollMode ? progress() : 1);
   }
 
   function progress() {
     const total = section.offsetHeight - window.innerHeight;
-    if (total <= 0) return 0;
-    return clamp(-section.getBoundingClientRect().top / total);
+    return total > 0 ? clamp(-section.getBoundingClientRect().top / total) : 0;
   }
 
   function apply(p) {
     const s = stage.style;
-    const copyOut = ramp(p, ...SCENES.copyOut);
-    s.setProperty("--p", p.toFixed(4));
-    s.setProperty("--s2", ramp(p, 0.18, 0.42).toFixed(4));
-    s.setProperty("--s3", ramp(p, 0.42, 0.6).toFixed(4));
-    s.setProperty("--s4", ramp(p, 0.62, 0.8).toFixed(4));
-    s.setProperty("--s5", ramp(p, 0.84, 1).toFixed(4));
-    s.setProperty("--copy", (1 - copyOut).toFixed(4));
-    for (const key of ["cap2", "cap3", "cap4", "cap5"]) s.setProperty(`--${key}`, window01(p, ...SCENES[key]).toFixed(4));
-    // Hide faded content from keyboard and screen readers so focus never lands on something invisible.
-    const copyHidden = copyOut > 0.7;
+    const still = !scrollMode;
+    const fadeOut = ramp(p, 0.76, 0.86);
+    s.setProperty("--name", still ? 0 : (1 - ramp(p, 0.24, 0.38)).toFixed(4));
+    s.setProperty("--title", still ? 1 : ramp(p, 0.3, 0.46).toFixed(4));
+    s.setProperty("--copy", still ? 1 : (1 - fadeOut).toFixed(4));
+    s.setProperty("--cards", still ? 1 : Math.min(ramp(p, 0.5, 0.6), 1 - fadeOut).toFixed(4));
+    s.setProperty("--flow", still ? 0 : band(p, 0.5, 0.86).toFixed(4));
+    s.setProperty("--draw", ramp(p, 0.52, 0.74).toFixed(4));
+    s.setProperty("--handoff", still ? 0 : band(p, 0.8, 1.01).toFixed(4));
+    s.setProperty("--dim", still ? 0 : ramp(p, 0.84, 1).toFixed(4));
+    // Content that has faded out leaves the tab order, so focus never lands on something invisible.
+    const copyHidden = !still && fadeOut > 0.7;
+    const cardsHidden = !still && (p < 0.5 || fadeOut > 0.7);
     if (copy.inert !== copyHidden) copy.inert = copyHidden;
-    if (cards.inert !== copyHidden) cards.inert = copyHidden;
+    if (cards.inert !== cardsHidden) cards.inert = cardsHidden;
     if (packet && pathLength) {
-      const point = path.getPointAtLength(ramp(p, 0.62, 0.8) * pathLength);
+      const point = path.getPointAtLength(ramp(p, 0.52, 0.74) * pathLength);
       packet.setAttribute("cx", point.x.toFixed(1));
       packet.setAttribute("cy", point.y.toFixed(1));
     }
     if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
-    sequence.draw(p);
+    if (scrollMode) sequence.show(p);
   }
 
   function update() {
-    frame = 0;
-    const p = scrollMode ? progress() : 0;
-    if (Math.abs(p - lastP) < 0.0005) return;
+    raf = 0;
+    if (!scrollMode) return;
+    const p = progress();
+    if (Math.abs(p - lastP) < 0.0003) return;
     lastP = p;
     apply(p);
   }
-  function requestUpdate() { if (!frame) frame = requestAnimationFrame(update); }
+  function requestUpdate() { if (!raf) raf = requestAnimationFrame(update); }
 
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", () => { sequence.resize(); lastP = -1; requestUpdate(); });
-  wide.addEventListener("change", setMode);
+  window.addEventListener("orientationchange", () => { sequence.resize(); lastP = -1; requestUpdate(); });
+  desktop.addEventListener("change", setMode);
+  tallPhone.addEventListener("change", setMode);
   reduceMotion.addEventListener("change", setMode);
   setMode();
-  sequence.init(() => scrollMode).then(() => { lastP = -1; requestUpdate(); });
 }
 
-/* ---------- Scroll-driven image sequence (dormant until frames exist) ---------- */
+/* ---------- Image sequence on canvas ---------- */
 function createSequence(stage) {
   const canvas = document.getElementById("cine-canvas");
-  const ctx = canvas?.getContext("2d");
+  const box = stage.querySelector(".cine-media");
+  const status = document.getElementById("cine-loading");
+  const ctx = canvas?.getContext("2d", { alpha: false });
+  let manifest = null;
+  let set = null;
+  let setName = "";
   let images = [];
-  let failed = new Set();
-  let config = null;
-  let active = false;
+  let loaded = 0;
   let wanted = 0;
   let drawn = -1;
+  let ready = false;
+  let generation = 0;
 
-  function frameUrl(set, i) {
-    const n = String(set.start + i).padStart(set.pad ?? 3, "0");
-    return `./assets/cinematic/${set.dir}/${set.prefix ?? "frame_"}${n}.${set.ext ?? "webp"}`;
+  const frameUrl = (i) => `./assets/cinematic/${set.dir}/${set.prefix}${String(set.start + i).padStart(set.pad, "0")}.${set.ext}`;
+
+  async function load(i, gen) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = frameUrl(i);
+    try { await img.decode(); } catch { return; } // A missing or broken frame is skipped; its neighbours stand in.
+    if (gen !== generation) return;
+    images[i] = img;
+    loaded += 1;
+    if (status) status.textContent = loaded < set.count ? `${loaded}/${set.count}` : "";
+    if (Math.abs(i - wanted) <= 2) paint();
   }
 
-  function load(set, i) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = () => { images[i] = img; resolve(true); };
-      img.onerror = () => { failed.add(i); resolve(false); }; // A missing frame is skipped, never fatal.
-      img.src = frameUrl(set, i);
-    });
-  }
-
-  /* Nearest frame that has loaded, searching outward from the one we want. */
+  /* The closest frame that has loaded, so the canvas is never blank. */
   function nearest(i) {
-    for (let d = 0; d < images.length || d < (config?.count ?? 0); d += 1) {
+    for (let d = 0; d < set.count; d += 1) {
       if (images[i - d]) return i - d;
       if (images[i + d]) return i + d;
     }
@@ -127,69 +152,76 @@ function createSequence(stage) {
   }
 
   function resize() {
-    if (!active) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, config.maxDpr ?? 1.5);
-    const box = stage.getBoundingClientRect();
-    canvas.width = Math.round(box.width * dpr);
-    canvas.height = Math.round(box.height * dpr);
+    if (!ready) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, manifest.maxDpr ?? 1.5);
+    const rect = box.getBoundingClientRect();
+    const w = Math.round(rect.width * dpr);
+    const h = Math.round(rect.height * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     drawn = -1;
     paint();
   }
 
   function paint() {
+    if (!ready) return;
     const i = nearest(wanted);
     if (i < 0 || i === drawn) return;
     const img = images[i];
-    const { width: cw, height: ch } = canvas;
-    const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // cover
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // cover, like the poster
     const w = img.naturalWidth * scale;
     const h = img.naturalHeight * scale;
-    const fx = config.focusX ?? 0.6;
-    const fy = config.focusY ?? 0.35;
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.drawImage(img, (cw - w) * fx, (ch - h) * fy, w, h);
+    ctx.drawImage(img, (cw - w) * (set.focusX ?? 0.5), (ch - h) * (set.focusY ?? 0.3), w, h);
     drawn = i;
   }
 
-  async function init(isScrollMode) {
-    if (!canvas || !ctx) return;
-    const saveData = navigator.connection?.saveData;
-    if (reduceMotion.matches || saveData) return;
+  async function start(name) {
+    if (!canvas || !ctx || name === setName) return;
+    setName = name;
+    generation += 1;
+    const gen = generation;
+    ready = false;
+    canvas.hidden = true;
     try {
-      const response = await fetch("./assets/cinematic/manifest.json", { cache: "no-cache" });
-      if (!response.ok) return;
-      config = await response.json();
+      if (!manifest) {
+        const response = await fetch("./assets/cinematic/manifest.json");
+        if (!response.ok) return;
+        manifest = await response.json();
+      }
     } catch { return; }
-    const small = window.matchMedia("(max-width: 63.99rem)").matches;
-    const set = small ? config.mobile : config.desktop;
-    if (!set || !set.count || (!isScrollMode() && !small)) return;
-    config.count = set.count;
+    set = manifest[name];
+    if (!set?.count || gen !== generation) return;
     images = new Array(set.count);
-    failed = new Set();
-    // First frame first; the layered portrait stays until it arrives.
-    if (!(await load(set, 0))) return;
-    active = true;
-    canvas.hidden = false;
-    stage.classList.add("has-sequence");
+    loaded = 0;
+    drawn = -1;
+    await load(0, gen); // frame 1 matches the poster, so the swap is invisible
+    if (!images[0] || gen !== generation) return;
+    ready = true;
     resize();
-    // Then the rest, a few at a time, nearest to the current position first.
-    const queue = [...Array(set.count).keys()].slice(1);
-    const next = () => {
-      if (!queue.length) return Promise.resolve();
-      queue.sort((a, b) => Math.abs(a - wanted) - Math.abs(b - wanted));
-      const i = queue.shift();
-      return load(set, i).then(() => { if (Math.abs(i - wanted) < 3) paint(); return next(); });
-    };
-    await Promise.all(Array.from({ length: 4 }, next));
+    canvas.hidden = false;
+    // Coarse pass first (every 8th frame) so fast scrolling always has something close, then fill in,
+    // each time nearest to where the visitor is.
+    const coarse = [...Array(set.count).keys()].filter((i) => i && i % 8 === 0);
+    const fine = [...Array(set.count).keys()].filter((i) => i && i % 8 !== 0);
+    for (const pass of [coarse, fine]) {
+      const queue = [...pass];
+      const worker = async () => {
+        while (queue.length && gen === generation) {
+          queue.sort((a, b) => Math.abs(a - wanted) - Math.abs(b - wanted));
+          await load(queue.shift(), gen);
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, worker));
+    }
     paint();
   }
 
-  function draw(p) {
-    if (!active) return;
-    const [a, b] = config.range ?? [0, 0.45];
-    wanted = Math.round(clamp((p - a) / (b - a)) * (config.count - 1));
+  function show(p) {
+    if (!manifest || !set) return;
+    wanted = Math.round(videoTime(p, manifest.keys) * (set.count - 1));
     paint();
   }
 
-  return { init, draw, resize };
+  return { start, show, resize };
 }
