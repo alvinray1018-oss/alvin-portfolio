@@ -27,8 +27,8 @@
   <meta name="twitter:description" content="CRM records, reporting, follow-ups and practical n8n workflow automation.">
   <meta name="twitter:image" content="https://alvinray1018-oss.github.io/alvin-portfolio/assets/social-card.png">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/cinematic/poster-start.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/styles.css?v=cine-4">
+  <link rel="preload" href="./assets/cinematic/portrait-cutout.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/styles.css?v=cine-2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +45,7 @@
   }
   </script>
   <script>document.documentElement.classList.add("js")</script>
-  <script type="module" src="./assets/portfolio.js?v=cine-4"></script>
+  <script type="module" src="./assets/portfolio.js?v=cine-2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,53 +72,72 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
         <span class="palette-hint">Search</span><kbd>Ctrl K</kbd>
       </button>
-      <a class="btn btn-primary btn-small topbar-cta" href="#contact">Let’s connect</a>
+      <a class="btn btn-primary btn-small topbar-cta" href="#contact">Let’s work together</a>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
 
-    <!-- Hero: Alvin's approved portrait clip plays once at natural speed (assets/cinematic.js), then rests on its last frame.
-         Scrolling only moves the light, the workflow line and the type; it never scrubs the face. All text and buttons are HTML. -->
+    <!-- Cinematic hero: real HTML text over layered visuals. Scroll drives the scenes (see assets/cinematic.js). -->
     <section class="cine" id="top" aria-labelledby="hero-title">
       <div class="cine-stage">
-        <div class="cine-light" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="grid"></i></div>
+        <div class="cine-light" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="grid"></i></div>
+        <canvas class="cine-canvas" id="cine-canvas" aria-hidden="true" hidden></canvas>
+        <figure class="cine-portrait" id="cine-portrait">
+          <img src="./assets/cinematic/portrait-cutout.webp" width="500" height="500" alt="Alvin Ray Davis in a navy blazer and white shirt" fetchpriority="high" decoding="async">
+        </figure>
+
+        <!-- Scene 3: messages become records -->
+        <div class="cine-records" aria-hidden="true">
+          <span class="rec" style="--x:-34;--y:-30;--r:-9">billing q? — dan.cole@GMAIL.com</span>
+          <span class="rec" style="--x:24;--y:-38;--r:7">call me back pls (grace)</span>
+          <span class="rec" style="--x:-40;--y:18;--r:5">lead: northline, no email</span>
+          <span class="rec" style="--x:30;--y:26;--r:-6">re: re: re: schedule?</span>
+          <span class="rec" style="--x:-8;--y:40;--r:10">invoice nov ???</span>
+          <ol class="rec-table">
+            <li><b>Dan Cole</b><span>Billing</span><em>Updated</em></li>
+            <li><b>Grace Lim</b><span>Support</span><em>New</em></li>
+            <li><b>Northline Media</b><span>Sales</span><em class="warn">Needs email</em></li>
+            <li><b>Ben Ortiz</b><span>Scheduling</span><em>Follow-up</em></li>
+          </ol>
+        </div>
+
+        <!-- Scene 4: workflow -->
+        <svg class="cine-flow" viewBox="0 0 600 220" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+          <path class="flow-path" id="cine-path" d="M40 110 C120 110 120 50 200 50 S280 110 300 110 S380 170 420 170 S520 110 560 110" pathLength="1"/>
+          <g class="flow-nodes">
+            <g style="--i:0"><rect x="10" y="90" width="60" height="40" rx="9"/><text x="40" y="114">Form</text></g>
+            <g style="--i:1"><rect x="168" y="30" width="64" height="40" rx="9"/><text x="200" y="54">Clean</text></g>
+            <g style="--i:2"><rect x="266" y="90" width="68" height="40" rx="9"/><text x="300" y="114">Check</text></g>
+            <g style="--i:3"><rect x="386" y="150" width="68" height="40" rx="9"/><text x="420" y="174">Sheet</text></g>
+            <g style="--i:4"><rect x="520" y="90" width="80" height="40" rx="9"/><text x="560" y="114">Follow-up</text></g>
+          </g>
+          <circle class="flow-packet" id="cine-packet" r="6" cx="40" cy="110"/>
+        </svg>
 
         <div class="cine-copy">
           <p class="cine-hey"><span class="dot" aria-hidden="true"></span>Hey, I’m Alvin.</p>
           <h1 id="hero-title" class="cine-title"><span>Operations</span> <span>&amp; Automation.</span></h1>
-          <p class="cine-lede">I help businesses organize their data, simplify daily operations, and automate repetitive work.</p>
+          <p class="cine-lede">I help businesses organize their data, manage daily operations, and automate repetitive work.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">Explore my work</a>
             <a class="btn btn-ghost" href="#contact">Let’s connect</a>
           </div>
-          <ul class="cine-cards" aria-label="At a glance">
-            <li><b>Nearly 2 years</b><span>Professional experience</span></li>
-            <li><b>BS Computer Science</b><span>Cavite State University</span></li>
-            <li><b><i class="dot" aria-hidden="true"></i>Available</b><span>Remote, US business hours</span></li>
-          </ul>
-          <svg class="cine-flow" viewBox="0 0 600 64" aria-hidden="true">
-            <path class="flow-path" id="cine-path" d="M40 32 C100 32 110 14 175 14 S250 50 300 50 S390 14 430 14 S510 32 560 32" pathLength="1"/>
-            <g class="flow-nodes">
-              <g style="--i:0"><rect x="6" y="18" width="68" height="28" rx="14"/><text x="40" y="36">Inquiry</text></g>
-              <g style="--i:1"><rect x="141" y="0" width="68" height="28" rx="14"/><text x="175" y="18">Clean</text></g>
-              <g style="--i:2"><rect x="266" y="36" width="68" height="28" rx="14"/><text x="300" y="54">CRM</text></g>
-              <g style="--i:3"><rect x="396" y="0" width="68" height="28" rx="14"/><text x="430" y="18">Report</text></g>
-              <g style="--i:4"><rect x="518" y="18" width="82" height="28" rx="14"/><text x="559" y="36">Follow-up</text></g>
-            </g>
-            <circle class="flow-packet" id="cine-packet" r="4.5" cx="40" cy="32"/>
-          </svg>
         </div>
 
-        <figure class="cine-portrait" role="img" aria-label="Alvin Ray Davis in a navy blazer, turning to the camera with a friendly smile">
-          <img class="cine-poster" id="cine-poster" src="./assets/cinematic/poster-start.webp" width="920" height="720" alt="" fetchpriority="high" decoding="async">
-          <script>/* Still visitors get the friendly final frame straight away, before first paint. */
-            (function () { var c = navigator.connection; if (matchMedia("(prefers-reduced-motion: reduce)").matches || (c && c.saveData)) document.getElementById("cine-poster").src = "./assets/cinematic/poster-end.webp"; })();</script>
-          <video class="cine-video" id="cine-video" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1">
-            <source src="./assets/cinematic/hero.webm" type="video/webm">
-            <source src="./assets/cinematic/hero.mp4" type="video/mp4">
-          </video>
-        </figure>
+        <div class="cine-captions" aria-hidden="true">
+          <p class="cap cap-2"><small>The human behind the systems</small>Every system starts with a person who knows how the work really runs.</p>
+          <p class="cap cap-3"><small>Operations</small>Scattered messages become structured records.</p>
+          <p class="cap cap-4"><small>Automation</small>Repeated steps become a workflow that runs the same way every time.</p>
+          <p class="cap cap-5"><small>Your turn</small>Try a working version below.</p>
+        </div>
+
+        <ul class="cine-cards" aria-label="At a glance">
+          <li><b>Nearly 2 years</b><span>Professional experience</span></li>
+          <li><b>BS Computer Science</b><span>Cavite State University</span></li>
+          <li><b>Operations + Automation</b><span>Professional focus</span></li>
+          <li><b><i class="dot" aria-hidden="true"></i>Available</b><span>Remote, US business hours</span></li>
+        </ul>
 
         <nav class="cine-strip" aria-label="Services">
           <a href="#svc-ops"><i>01</i>Business Operations</a>
@@ -126,6 +145,8 @@
           <a href="#svc-data"><i>03</i>Data Reporting</a>
           <a href="#svc-auto"><i>04</i>Workflow Automation</a>
         </nav>
+        <a class="cine-skip" href="#console"><span>Skip intro</span><i aria-hidden="true"></i></a>
+        <div class="cine-progress" aria-hidden="true"><span id="cine-bar"></span></div>
       </div>
     </section>
 

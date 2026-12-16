@@ -1,5 +1,5 @@
 import { byId } from "./shared.js";
-import { classifyEmail } from "./triage.js?v=cine-4";
+import { classifyEmail } from "./triage.js?v=cine-2";
 
 /* One messy week of customer messages, as a small team might keep it. Fictional. */
 const RAW = [

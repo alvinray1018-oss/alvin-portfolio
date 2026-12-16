@@ -1,15 +1,15 @@
 import { byId, reduceMotion } from "./demos/shared.js";
-import { setupHero } from "./demos/hero.js?v=cine-4";
-import { setupCinematic } from "./cinematic.js?v=cine-4";
-import { setupBeforeAfter } from "./demos/beforeafter.js?v=cine-4";
-import { setupCrm } from "./demos/crm.js?v=cine-4";
-import { setupLeads } from "./demos/leads.js?v=cine-4";
-import { setupReporting, SAMPLE_MONTHS } from "./demos/reporting.js?v=cine-4";
-import { setupEmail } from "./demos/email.js?v=cine-4";
-import { setupIntake } from "./demos/intake.js?v=cine-4";
-import { setupScheduler } from "./demos/scheduler.js?v=cine-4";
-import { setupFollowUps } from "./demos/followups.js?v=cine-4";
-import { setupLab } from "./demos/lab.js?v=cine-4";
+import { setupHero } from "./demos/hero.js?v=cine-2";
+import { setupCinematic } from "./cinematic.js?v=cine-2";
+import { setupBeforeAfter } from "./demos/beforeafter.js?v=cine-2";
+import { setupCrm } from "./demos/crm.js?v=cine-2";
+import { setupLeads } from "./demos/leads.js?v=cine-2";
+import { setupReporting, SAMPLE_MONTHS } from "./demos/reporting.js?v=cine-2";
+import { setupEmail } from "./demos/email.js?v=cine-2";
+import { setupIntake } from "./demos/intake.js?v=cine-2";
+import { setupScheduler } from "./demos/scheduler.js?v=cine-2";
+import { setupFollowUps } from "./demos/followups.js?v=cine-2";
+import { setupLab } from "./demos/lab.js?v=cine-2";
 
 const canWatch = "IntersectionObserver" in window;
 

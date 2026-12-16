@@ -1,23 +1,20 @@
-CINEMATIC HERO CLIP
+CINEMATIC IMAGE SEQUENCE
 
-Source: Alvin's approved portrait video (8 s, 1280x720, 24 fps). Only a short
-segment is used: source frames 60-134 (2.5 s to 5.6 s). It starts after the
-blink, with both eyes open in a three-quarter view, turns to the camera and
-ends on a relaxed smile. Audio removed.
+The hero currently uses portrait-cutout.webp (Alvin's real headshot with the
+background removed; the face is not altered) plus CSS lighting layers.
 
-hero.webm / hero.mp4   3.1 s, 920x720 (head and shoulders, cropped x 360-1280),
-                       shadows lifted slightly (gamma 1.1). ~65 KB / ~205 KB.
-poster-start.webp      first frame, shown until the clip plays
-poster-end.webp        last frame, the still for reduced motion, Save-Data,
-                       deep links and when autoplay is refused
+To add a real scroll-controlled sequence:
+1. Make a short video of the portrait (for example with Google Flow,
+   image-to-video, 4 to 6 seconds, subtle camera push-in, no face changes).
+2. Extract frames (needs FFmpeg):
+   desktop, 1920 wide, 12 fps:
+     ffmpeg -i hero.mp4 -vf "fps=12,scale=1920:-2" -c:v libwebp -quality 72 desktop/frame_%03d.webp
+   mobile, 900 wide, 8 fps:
+     ffmpeg -i hero.mp4 -vf "fps=8,scale=900:-2" -c:v libwebp -quality 70 mobile/frame_%03d.webp
+3. Count the files and put the numbers in manifest.json ("count").
+4. Commit and push. The page loads frame 1 first, then the rest nearest to
+   the current scroll position, and skips any missing frame.
 
-The clip plays once at natural speed, never loops, never reverses and is not
-tied to scroll. Scroll only moves the light, the type and the workflow line.
-
-Rebuild (FFmpeg):
-  VF="trim=start_frame=60:end_frame=135,setpts=PTS-STARTPTS,crop=920:720:360:0,eq=gamma=1.1:brightness=0.015"
-  ffmpeg -i source.mp4 -an -vf "$VF" -c:v libx264 -pix_fmt yuv420p -crf 23 -preset slow -movflags +faststart hero.mp4
-  ffmpeg -i source.mp4 -an -vf "$VF" -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 hero.webm
-  ffmpeg -i hero.mp4 -frames:v 1 -c:v libwebp -quality 86 poster-start.webp
-  ffmpeg -sseof -0.05 -i hero.mp4 -frames:v 1 -c:v libwebp -quality 86 poster-end.webp
+The sequence is not loaded when the visitor prefers reduced motion or has
+Save-Data on; the layered portrait is shown instead.
 Keep headings and buttons out of the video: the page draws them as HTML.
