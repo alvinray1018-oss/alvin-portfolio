@@ -16,8 +16,8 @@ FILES
 index.html              All page content (semantic sections, no framework)
 assets/styles.css       Design tokens (top of file) and all component styles
 assets/portfolio.js     Page wiring: header, nav, filters, deep links, palette, contact form
-assets/cinematic.js     Cinematic hero: scroll plays the portrait video (image sequence on canvas) and stages the text
-assets/cinematic/       Video frames (desktop/, mobile/), posters, manifest and README
+assets/cinematic.js     Cinematic hero: plays the portrait clip once; scroll drifts the light, type and workflow line
+assets/cinematic/       Portrait clip (webm, mp4), start and end posters, README
 assets/demos/shared.js  Shared helpers (CSV export with formula-injection guard, waits, logs)
 assets/demos/hero.js    Hero inquiry console
 assets/demos/beforeafter.js  "From scattered tasks" before/after table
@@ -27,12 +27,10 @@ assets/demos/*.js       One module per work sample (crm, leads, reporting, email
 workflows/*.json        Real n8n exports with no credentials
 
 SMOKE TEST
-- Cinematic hero: scrolling the first 2.8 screens plays the portrait video
-  (head turns to camera), swaps the name for the headline, shows the cards
-  and a workflow line, then hands off to the console. Scrolling back reverses
-  it; stopping holds the frame. Desktop loads 96 frames, tall phones/tablets
-  64 square frames. Reduced motion, Save-Data, low-power devices and short
-  screens show the still poster and load no frames. Skip intro jumps to the console.
+- Cinematic hero (one screen tall): the portrait clip turns to the camera
+  once (3 s) and rests on a smile; scrolling up never replays or reverses it.
+  Scroll draws the workflow line and drifts the light. Reduced motion,
+  Save-Data and deep links show the last frame as a still, without the clip.
 - Operations console (#console): three fictional inquiries run once, when first on screen (Run demo, Pause, Resume,
   Replay, Reset). It ends with 3 processed, 2 created, 1 updated, 2 drafts.
   With reduced motion on, it waits for Run demo.

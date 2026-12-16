@@ -179,117 +179,90 @@ p { text-wrap: pretty; }
 .console .section-head { max-width: 52rem; }
 
 /* ============ Cinematic hero ============ */
-/* Staging variables are set by cinematic.js; the defaults show the finished, still composition. */
-.cine { position: relative; margin-block-start: -4rem; --name: 0; --title: 1; --copy: 1; --cards: 1; --flow: 0; --draw: 0; --handoff: 0; --dim: 0;
-  --edge: max(var(--gutter), calc(50% - 44rem)); }
-.cine-stage { position: relative; overflow: hidden; isolation: isolate; background: var(--bg); }
-.cine-stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: rgb(5 7 11 / calc(var(--dim) * .6)); }
+/* --p (0 at the top, 1 once the hero has scrolled away) and --draw are set by cinematic.js.
+   Scroll drifts the light and the type and draws the workflow line; it never moves the face. */
+.cine { position: relative; margin-block-start: -4rem; --p: 0; --draw: .32; --edge: max(var(--gutter), calc(50% - 44rem)); }
+.cine-stage { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); padding: 5rem var(--gutter) 0;
+  background: linear-gradient(180deg, #0a1322 0%, #08101d 55%, var(--bg) 100%); }
+/* Soft ambient light: a broad blue wash behind the portrait, a faint violet one behind the type */
+.cine-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.cine-light i { position: absolute; border-radius: 50%; filter: blur(60px); }
+.cine-light .l1 { width: 62rem; height: 46rem; right: -14rem; top: 6%; background: radial-gradient(closest-side, rgb(57 123 255 / .26), rgb(50 212 255 / .08) 60%, transparent); transform: translate(calc(var(--p) * -4rem), calc(var(--p) * 3rem)); }
+.cine-light .l2 { width: 40rem; height: 30rem; left: -12rem; bottom: 4%; background: radial-gradient(closest-side, rgb(130 92 255 / .14), transparent); transform: translateX(calc(var(--p) * 5rem)); }
+.cine-light .grid { inset: 0; border-radius: 0; filter: none; background-image: linear-gradient(rgb(255 255 255 / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .035) 1px, transparent 1px); background-size: 4.5rem 4.5rem; background-position: 0 calc(var(--p) * -6rem); mask-image: radial-gradient(ellipse at 25% 45%, #000, transparent 65%); -webkit-mask-image: radial-gradient(ellipse at 25% 45%, #000, transparent 65%); }
 
-/* Video frames and poster. Edges fade into the page so no rectangle shows. */
-.cine-media { position: absolute; inset: 0; z-index: 0; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
-.cine-media picture, .cine-poster, .cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cine-poster { object-fit: cover; object-position: 50% 25%; }
-.is-still .cine-canvas { display: none; }
-/* Left scrim for the type; the footage is already dark there, this only evens it out. */
-.cine-light { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgb(5 7 11 / .82) 0, rgb(5 7 11 / .45) 34%, transparent 52%); }
-.cine-light .grid { position: absolute; inset: 0; background-image: linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px); background-size: 4.5rem 4.5rem; mask-image: linear-gradient(90deg, #000, transparent 40%); opacity: calc(.5 + var(--flow) * .5); }
-
-.cine-copy { position: relative; z-index: 3; opacity: var(--copy); }
+/* Type */
+.cine-copy { position: relative; z-index: 2; min-width: 0; transform: translateY(calc(var(--p) * -2.5rem)); opacity: calc(1 - var(--p) * .5); }
 .cine-hey { display: inline-flex; align-items: center; gap: .6rem; color: var(--text-2); font-size: var(--step-1); font-weight: 500; }
-.cine-swap { display: grid; margin-block-start: .9rem; }
-.cine-swap > * { grid-area: 1 / 1; }
-.cine-name, .cine-title { font-size: clamp(2.5rem, 5.4vw, 5.6rem); font-weight: 800; line-height: .92; letter-spacing: -.055em; }
-.cine-name { opacity: var(--name); transform: translateY(calc((1 - var(--name)) * -1.2rem)); }
-.cine-name small { display: block; margin-block-start: 1rem; color: var(--cyan); font: 600 clamp(.8rem, .7rem + .3vw, .95rem)/1.3 var(--mono); letter-spacing: .01em; }
-.cine-title { opacity: var(--title); transform: translateY(calc((1 - var(--title)) * 1.4rem)); }
-.cine-title span { display: block; }
-.cine-title span + span { width: fit-content; padding-inline-end: .06em; background: linear-gradient(90deg, #f8fafc 10%, #b9d4ff 60%, #8ee6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cine-lede { max-width: 29rem; margin-block-start: 1.4rem; color: var(--text-2); font-size: var(--step-1); line-height: 1.55; }
+.cine-title { margin-block-start: 1.1rem; font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.4rem); font-weight: 800; line-height: .95; letter-spacing: -.05em; }
+.cine-title span { display: block; white-space: nowrap; }
+.cine-title span + span { width: fit-content; padding-inline-end: .06em; background: linear-gradient(90deg, #f8fafc 5%, #b9d4ff 55%, #8ee6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cine-lede { max-width: 30rem; margin-block-start: 1.6rem; color: #c3cbd8; font-size: var(--step-1); line-height: 1.6; }
+.cine-copy .hero-actions { margin-block-start: 2.1rem; }
 
-.cine-cards { list-style: none; z-index: 3; display: grid; gap: .55rem; opacity: var(--cards); }
-.cine-cards li { padding: .8rem 1rem; border: 1px solid rgb(255 255 255 / .1); border-radius: .8rem; background: linear-gradient(160deg, rgb(19 28 43 / .55), rgb(9 14 23 / .45)); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
-.cine-cards b { display: flex; align-items: center; gap: .5rem; font-size: .98rem; font-weight: 650; letter-spacing: -.01em; }
-.cine-cards span { display: block; margin-block-start: .1rem; color: var(--muted); font-size: .8rem; }
+/* At-a-glance cards: solid enough to read on any part of the background */
+.cine-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; max-width: 36rem; margin-block-start: 2.4rem; }
+.cine-cards li { padding: .8rem .95rem; border: 1px solid rgb(255 255 255 / .14); border-radius: .85rem; background: linear-gradient(160deg, rgb(24 35 54 / .92), rgb(14 21 34 / .92)); box-shadow: 0 10px 30px -12px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .07); }
+.cine-cards b { display: flex; align-items: center; gap: .45rem; color: var(--text); font-size: .95rem; font-weight: 650; letter-spacing: -.01em; }
+.cine-cards span { display: block; margin-block-start: .15rem; color: #c3cbd8; font-size: .8rem; line-height: 1.35; }
 
-.cine-strip { z-index: 3; display: grid; border-top: 1px solid var(--line); }
-.cine-strip a { display: flex; align-items: baseline; gap: .7rem; padding: 1rem .2rem; color: var(--text-2); font-size: .95rem; font-weight: 550; text-decoration: none; border-bottom: 1px solid var(--line); transition: color var(--t-fast), background-color var(--t-fast); }
-.cine-strip a:hover { color: var(--text); background: rgb(57 123 255 / .06); }
+/* Workflow line, drawn by scroll */
+.cine-flow { display: block; width: min(30rem, 100%); margin-block-start: 1.6rem; overflow: visible; }
+.flow-path { fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); opacity: .85; }
+.flow-nodes g { opacity: clamp(.35, var(--draw) * 5 - var(--i) + .2, 1); }
+.flow-nodes rect { fill: rgb(14 21 34 / .95); stroke: rgb(57 123 255 / .55); stroke-width: 1; }
+.flow-nodes text { fill: #c9d3e3; font: 600 12px var(--font); text-anchor: middle; }
+.flow-packet { fill: #fff; filter: drop-shadow(0 0 5px var(--cyan)); }
+
+/* Portrait: the whole clip frame (head and shoulders), edges feathered into the page */
+.cine-portrait { position: relative; z-index: 1; margin: 0; aspect-ratio: 920 / 720; transform: translateY(calc(var(--p) * 2rem));
+  -webkit-mask-image: radial-gradient(ellipse 50% 58% at 48% 40%, #000 62%, rgb(0 0 0 / .55) 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 70%, transparent 98%);
+  -webkit-mask-composite: source-in; mask-image: radial-gradient(ellipse 50% 58% at 48% 40%, #000 62%, rgb(0 0 0 / .55) 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 70%, transparent 98%); mask-composite: intersect; }
+.cine-poster, .cine-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cine-video { opacity: 0; transition: opacity .2s linear; }
+.is-playing .cine-video { opacity: 1; }
+
+/* Services strip */
+.cine-strip { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; margin-block-start: 1.6rem; }
+.cine-strip a { display: flex; align-items: baseline; gap: .6rem; padding: .7rem 0; color: var(--text-2); font-size: .85rem; font-weight: 550; text-decoration: none; border-top: 1px solid var(--line); transition: color var(--t-fast); }
+.cine-strip a:hover { color: var(--text); }
 .cine-strip i { font: 500 .75rem/1 var(--mono); font-style: normal; color: var(--cyan); }
 
-.cine-flow, .cine-handoff, .cine-skip, .cine-progress, .cine-loading { display: none; }
-.flow-path { fill: none; stroke: var(--cyan); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); filter: drop-shadow(0 0 5px rgb(50 212 255 / .6)); }
-.flow-nodes g { opacity: clamp(.25, var(--draw) * 5 - var(--i) + .25, 1); }
-.flow-nodes rect { fill: rgb(9 14 23 / .85); stroke: rgb(57 123 255 / .6); stroke-width: 1; }
-.flow-nodes text { fill: var(--text-2); font: 600 12px var(--font); text-anchor: middle; }
-.flow-packet { fill: #fff; filter: drop-shadow(0 0 6px var(--cyan)); opacity: clamp(0, var(--draw) * 8, 1); }
-.cine-handoff { z-index: 3; font-size: clamp(2rem, 1rem + 2.6vw, 3.4rem); font-weight: 750; line-height: 1.02; letter-spacing: -.045em; opacity: var(--handoff); transform: translateY(calc((1 - var(--handoff)) * 1.2rem)); pointer-events: none; }
-.cine-handoff small { display: block; margin-block-end: .9rem; color: var(--cyan); font: 600 .82rem/1.2 var(--mono); letter-spacing: .02em; }
-.cine-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); transform-origin: 0 50%; transform: scaleX(0); }
-.cine-skip i { position: relative; width: 1px; height: 1rem; background: rgb(255 255 255 / .2); overflow: hidden; }
-.cine-skip i::after { content: ""; position: absolute; left: 0; top: -50%; width: 1px; height: 50%; background: var(--cyan); animation: drip 1.8s var(--ease) infinite; }
-@keyframes drip { to { top: 100%; } }
-
-/* ----- Desktop: the footage fills the viewport; type sits in its negative space on the left ----- */
-@media (min-width: 64rem) and (min-height: 36rem) {
-  .cine-stage { height: 100svh; min-height: 40rem; }
-  .cine-copy { position: absolute; left: var(--edge); top: 50%; width: min(40rem, 46vw); transform: translateY(-50%); }
-  .cine-cards { position: absolute; right: var(--edge); top: 50%; width: 14rem; transform: translate(calc((1 - var(--cards)) * 2.5rem), -60%); }
-  .cine-strip { position: absolute; left: var(--edge); right: var(--edge); bottom: 1.4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top-color: rgb(255 255 255 / .12); }
-  .cine-strip a { border-bottom: 0; padding: 1rem .9rem 0 0; }
-  .cine-strip a + a { padding-inline-start: .9rem; border-inline-start: 1px solid var(--line); }
-  .is-scroll .cine-flow { display: block; position: absolute; z-index: 3; right: var(--edge); bottom: 6.4rem; width: min(26rem, 30vw); opacity: var(--flow); overflow: visible; }
-  .is-scroll .cine-handoff { display: block; position: absolute; left: var(--edge); top: 50%; width: min(32rem, 40vw); margin-block-start: -3rem; }
+/* ----- Phones and tablets: portrait on top, type below ----- */
+@media (max-width: 63.99rem) {
+  .cine-portrait { order: -1; width: min(100% + 2 * var(--gutter), 34rem); justify-self: center; margin-inline: calc(-1 * var(--gutter)); }
+  .cine-copy { margin-block-start: -1.8rem; }
+  .cine-flow { display: none; }
 }
-@media (min-width: 64rem) and (max-width: 79.99rem) and (min-height: 36rem) {
-  .cine-cards { top: auto; bottom: 5.4rem; width: 24rem; grid-template-columns: 1fr 1fr; gap: .45rem; transform: translateY(calc((1 - var(--cards)) * 1.5rem)); }
-  .cine-cards li { padding: .55rem .75rem; }
-  .cine-cards li:last-child { grid-column: 1 / -1; }
-  .cine-cards b { font-size: .88rem; } .cine-cards span { font-size: .74rem; }
-  .is-scroll .cine-flow { display: none; }
-}
-
-/* ----- Scroll mode (desktop and tall phones, motion allowed): the section is taller and the stage sticks ----- */
-.cine.is-scroll { height: 280svh; }
-.cine.is-scroll .cine-stage { position: sticky; top: 0; }
-.is-scroll .cine-progress { display: block; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / .05); }
-.is-scroll .cine-skip { display: inline-flex; position: absolute; z-index: 4; align-items: center; gap: .6rem; left: var(--edge); bottom: 5.4rem; padding: .4rem .8rem; border: 1px solid var(--line-2); border-radius: 99rem; background: rgb(5 7 11 / .55); color: var(--text-2); font-size: .78rem; font-weight: 600; text-decoration: none; opacity: calc(1 - var(--dim)); }
-.is-scroll .cine-skip:hover { color: var(--text); border-color: var(--line-3); }
-.is-scroll .cine-loading { display: block; position: absolute; z-index: 4; right: var(--edge); top: 4.8rem; margin: 0; color: var(--faint); font: 500 .7rem/1 var(--mono); }
-
-/* ----- Phones and tablets ----- */
-@media (max-width: 63.99rem), (max-height: 35.99rem) {
-  .cine-stage { display: flex; flex-direction: column; padding: 4rem var(--gutter) 1.4rem; }
-  .cine-media { position: relative; inset: auto; order: -1; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 1; max-height: 62svh; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-  .cine-poster { object-position: 50% 30%; }
-  .cine-light { background: none; }
-  .cine-light .grid { display: none; }
-  .cine-copy { margin-block-start: -3.5rem; }
-  .cine-name, .cine-title { font-size: clamp(2.3rem, 10.5vw, 3.6rem); }
-  .cine-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin-block-start: 1.4rem; }
-  .cine-cards li { padding: .55rem .6rem; }
-  .cine-cards b { font-size: .8rem; } .cine-cards span { font-size: .7rem; }
-  .cine-strip { grid-template-columns: 1fr 1fr; margin-block-start: 1.2rem; border-top: 0; gap: 0 .8rem; }
-  .cine-strip a { padding: .65rem 0; font-size: .82rem; }
+@media (min-width: 34rem) and (max-width: 63.99rem) { .cine-portrait { margin-inline: 0; } }
+@media (max-width: 26rem) {
+  .cine-cards { gap: .4rem; }
+  .cine-cards li { padding: .6rem .6rem; }
+  .cine-cards b { font-size: .8rem; } .cine-cards span { font-size: .72rem; }
 }
 @media (max-width: 22rem) { .cine-cards { grid-template-columns: 1fr; } }
-/* Tall phones in scroll mode: everything has to fit one screen, cards ride on the footage */
-@media (max-width: 63.99rem) and (min-height: 44rem) {
-  .cine.is-scroll .cine-stage { height: 100svh; padding-block-end: .8rem; }
-  .is-scroll .cine-media { max-height: 44svh; width: auto; }
-  .is-scroll .cine-copy { margin-block-start: -2.2rem; }
-  .is-scroll .cine-lede { margin-block-start: .9rem; font-size: 1rem; }
-  .is-scroll .hero-actions { margin-block-start: 1.1rem; }
-  .is-scroll .cine-cards { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(4rem + 44svh - 10.4rem); margin: 0; transform: translateY(calc((1 - var(--cards)) * 1rem)); }
-  .is-scroll .cine-strip { margin-block-start: auto; }
-  .is-scroll .cine-skip { left: auto; right: var(--gutter); bottom: auto; top: 4.6rem; }
-  .is-scroll .cine-loading { display: none; }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .cine-flow { display: block; } }
+
+/* ----- Desktop: type on the left, portrait in the right half, about one screen tall ----- */
+@media (min-width: 64rem) {
+  .cine-stage { min-height: max(100svh, 44rem); grid-template-columns: minmax(0, 1fr) minmax(0, 49%); grid-template-rows: 1fr auto; column-gap: clamp(1.5rem, 3vw, 3.5rem); padding: 5.5rem var(--edge) 0; }
+  .cine-copy { align-self: center; padding-block: 1.5rem; }
+  .cine-portrait { grid-column: 2; grid-row: 1; align-self: end; width: 100%; max-height: calc(100svh - 9rem); justify-self: end; }
+  .cine-strip { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block-start: 0; border-top: 1px solid rgb(255 255 255 / .1); }
+  .cine-strip a { border-top: 0; padding: 1.05rem .9rem 1.3rem 0; font-size: .92rem; }
+  .cine-strip a + a { padding-inline-start: .9rem; border-inline-start: 1px solid var(--line); }
+}
+/* Laptops: tighter type so the headline keeps two lines beside the portrait */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .cine-title { font-size: clamp(2.6rem, .8rem + 4.2vw, 4.4rem); }
+  .cine-cards li { padding: .65rem .75rem; }
+  .cine-cards b { font-size: .86rem; } .cine-cards span { font-size: .74rem; }
 }
 
-/* Tablets in portrait: the footage is wide enough that cards would cross the face, so they sit under the buttons */
-@media (min-width: 40rem) and (max-width: 63.99rem) and (min-height: 44rem) {
-  .is-scroll .cine-cards { position: static; margin-block-start: 1.6rem; }
+@media (prefers-reduced-motion: reduce) {
+  .cine-copy, .cine-portrait, .cine-light i { transform: none; }
+  .cine-copy { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .cine-skip i::after { animation: none; } }
 
 /* Control panel */
 .panel { position: relative; padding: .9rem; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: linear-gradient(180deg, rgb(21 30 45 / .92), rgb(16 23 34 / .96)); box-shadow: 0 0 0 1px rgb(0 0 0 / .4), 0 40px 80px -40px rgb(0 0 0 / .9), 0 0 120px -50px rgb(83 141 255 / .45); }

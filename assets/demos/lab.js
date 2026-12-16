@@ -1,5 +1,5 @@
 import { byId, reduceMotion, wait } from "./shared.js";
-import { classifyEmail } from "./triage.js?v=cine-3";
+import { classifyEmail } from "./triage.js?v=cine-4";
 
 /* Automation Lab: three node-based workflows. Each scenario's outputs are computed
    from its input by the run() function below, so what a node shows follows from

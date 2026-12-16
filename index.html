@@ -27,9 +27,8 @@
   <meta name="twitter:description" content="CRM records, reporting, follow-ups and practical n8n workflow automation.">
   <meta name="twitter:image" content="https://alvinray1018-oss.github.io/alvin-portfolio/assets/social-card.png">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/cinematic/poster.webp" as="image" type="image/webp" media="(min-width: 64rem)" fetchpriority="high">
-  <link rel="preload" href="./assets/cinematic/poster-mobile.webp" as="image" type="image/webp" media="(max-width: 63.99rem)" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/styles.css?v=cine-3">
+  <link rel="preload" href="./assets/cinematic/poster-start.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/styles.css?v=cine-4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,7 +45,7 @@
   }
   </script>
   <script>document.documentElement.classList.add("js")</script>
-  <script type="module" src="./assets/portfolio.js?v=cine-3"></script>
+  <script type="module" src="./assets/portfolio.js?v=cine-4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,51 +78,47 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- Cinematic hero: Alvin's approved portrait video, played by scroll as an image sequence on canvas (assets/cinematic.js).
-         All text and buttons are real HTML. Without JavaScript, with reduced motion or on slow devices the poster stays. -->
+    <!-- Hero: Alvin's approved portrait clip plays once at natural speed (assets/cinematic.js), then rests on its last frame.
+         Scrolling only moves the light, the workflow line and the type; it never scrubs the face. All text and buttons are HTML. -->
     <section class="cine" id="top" aria-labelledby="hero-title">
       <div class="cine-stage">
-        <div class="cine-media" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 63.99rem)" srcset="./assets/cinematic/poster-mobile.webp" width="600" height="600">
-            <img class="cine-poster" src="./assets/cinematic/poster.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
-          </picture>
-          <canvas class="cine-canvas" id="cine-canvas" hidden></canvas>
-        </div>
-        <div class="cine-light" aria-hidden="true"><i class="grid"></i></div>
+        <div class="cine-light" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="grid"></i></div>
 
         <div class="cine-copy">
           <p class="cine-hey"><span class="dot" aria-hidden="true"></span>Hey, I’m Alvin.</p>
-          <div class="cine-swap">
-            <p class="cine-name">Alvin Ray Davis<small>Business Operations &amp; Automation Specialist</small></p>
-            <h1 id="hero-title" class="cine-title"><span>Operations</span> <span>&amp; Automation.</span></h1>
-          </div>
+          <h1 id="hero-title" class="cine-title"><span>Operations</span> <span>&amp; Automation.</span></h1>
           <p class="cine-lede">I help businesses organize their data, simplify daily operations, and automate repetitive work.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">Explore my work</a>
             <a class="btn btn-ghost" href="#contact">Let’s connect</a>
           </div>
+          <ul class="cine-cards" aria-label="At a glance">
+            <li><b>Nearly 2 years</b><span>Professional experience</span></li>
+            <li><b>BS Computer Science</b><span>Cavite State University</span></li>
+            <li><b><i class="dot" aria-hidden="true"></i>Available</b><span>Remote, US business hours</span></li>
+          </ul>
+          <svg class="cine-flow" viewBox="0 0 600 64" aria-hidden="true">
+            <path class="flow-path" id="cine-path" d="M40 32 C100 32 110 14 175 14 S250 50 300 50 S390 14 430 14 S510 32 560 32" pathLength="1"/>
+            <g class="flow-nodes">
+              <g style="--i:0"><rect x="6" y="18" width="68" height="28" rx="14"/><text x="40" y="36">Inquiry</text></g>
+              <g style="--i:1"><rect x="141" y="0" width="68" height="28" rx="14"/><text x="175" y="18">Clean</text></g>
+              <g style="--i:2"><rect x="266" y="36" width="68" height="28" rx="14"/><text x="300" y="54">CRM</text></g>
+              <g style="--i:3"><rect x="396" y="0" width="68" height="28" rx="14"/><text x="430" y="18">Report</text></g>
+              <g style="--i:4"><rect x="518" y="18" width="82" height="28" rx="14"/><text x="559" y="36">Follow-up</text></g>
+            </g>
+            <circle class="flow-packet" id="cine-packet" r="4.5" cx="40" cy="32"/>
+          </svg>
         </div>
 
-        <ul class="cine-cards" aria-label="At a glance">
-          <li><b>Nearly 2 years</b><span>Professional experience</span></li>
-          <li><b>BS Computer Science</b><span>Cavite State University</span></li>
-          <li><b><i class="dot" aria-hidden="true"></i>Available</b><span>Remote work, US business hours</span></li>
-        </ul>
-
-        <svg class="cine-flow" viewBox="0 0 600 120" aria-hidden="true">
-          <path class="flow-path" id="cine-path" d="M40 60 C110 60 120 30 190 30 S270 90 330 90 S420 30 470 30 S540 60 560 60" pathLength="1"/>
-          <g class="flow-nodes">
-            <g style="--i:0"><rect x="4" y="44" width="72" height="32" rx="8"/><text x="40" y="65">Inquiry</text></g>
-            <g style="--i:1"><rect x="154" y="14" width="72" height="32" rx="8"/><text x="190" y="35">Clean</text></g>
-            <g style="--i:2"><rect x="294" y="74" width="72" height="32" rx="8"/><text x="330" y="95">CRM</text></g>
-            <g style="--i:3"><rect x="434" y="14" width="72" height="32" rx="8"/><text x="470" y="35">Report</text></g>
-            <g style="--i:4"><rect x="520" y="44" width="80" height="32" rx="8"/><text x="560" y="65">Follow-up</text></g>
-          </g>
-          <circle class="flow-packet" id="cine-packet" r="5" cx="40" cy="60"/>
-        </svg>
-
-        <p class="cine-handoff" aria-hidden="true"><small>Your turn</small>Try a working version below.</p>
+        <figure class="cine-portrait" role="img" aria-label="Alvin Ray Davis in a navy blazer, turning to the camera with a friendly smile">
+          <img class="cine-poster" id="cine-poster" src="./assets/cinematic/poster-start.webp" width="920" height="720" alt="" fetchpriority="high" decoding="async">
+          <script>/* Still visitors get the friendly final frame straight away, before first paint. */
+            (function () { var c = navigator.connection; if (matchMedia("(prefers-reduced-motion: reduce)").matches || (c && c.saveData)) document.getElementById("cine-poster").src = "./assets/cinematic/poster-end.webp"; })();</script>
+          <video class="cine-video" id="cine-video" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1">
+            <source src="./assets/cinematic/hero.webm" type="video/webm">
+            <source src="./assets/cinematic/hero.mp4" type="video/mp4">
+          </video>
+        </figure>
 
         <nav class="cine-strip" aria-label="Services">
           <a href="#svc-ops"><i>01</i>Business Operations</a>
@@ -131,9 +126,6 @@
           <a href="#svc-data"><i>03</i>Data Reporting</a>
           <a href="#svc-auto"><i>04</i>Workflow Automation</a>
         </nav>
-        <a class="cine-skip" href="#console"><span>Skip intro</span><i aria-hidden="true"></i></a>
-        <div class="cine-progress" aria-hidden="true"><span id="cine-bar"></span></div>
-        <p class="cine-loading" id="cine-loading" aria-hidden="true"></p>
       </div>
     </section>
 
