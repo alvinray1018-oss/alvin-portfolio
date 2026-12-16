@@ -246,12 +246,14 @@ p { text-wrap: pretty; }
 /* ----- Desktop: one screen; type on the left, portrait right of centre ----- */
 @media (min-width: 64rem) and (min-height: 36rem) {
   .cine { --px: min(70%, 50% + 16rem); }
-  .cine-stage { height: 100svh; min-height: 42rem; }
-  .cine-stage > .cine-portrait, .cine-stage > .cine-copy, .cine-stage > .cine-strip { position: absolute; }
-  .cine-portrait { left: var(--px); bottom: 3.2rem; height: min(72svh, 42rem); aspect-ratio: 1; transform: translate(-50%, calc(var(--p) * 3rem)); }
+  /* Copy and strip stay in normal flow, so a short window makes the hero taller instead of stacking things on top of each other */
+  .cine-stage { display: flex; flex-direction: column; align-items: flex-start; min-height: 100svh; padding: max(7.5rem, 16svh) var(--edge) 1.4rem; }
+  .cine-portrait { position: absolute; left: var(--px); bottom: 3.2rem; height: min(72svh, 42rem); aspect-ratio: 1; transform: translate(-50%, calc(var(--p) * 3rem)); }
   .cine-portrait img { height: 100%; width: auto; }
-  .cine-copy { left: var(--edge); top: max(7.5rem, 16svh); width: min(44rem, 54vw); transform: translateY(calc(var(--p) * -2.5rem)); }
-  .cine-strip { left: var(--edge); right: var(--edge); bottom: 1.4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top-color: rgb(255 255 255 / .12); }
+  .cine-copy { width: min(44rem, 54vw); transform: translateY(calc(var(--p) * -2.5rem)); }
+  .cine-title { font-size: min(clamp(3rem, .6rem + 6vw, 6.4rem), 10.5svh); }
+  .cine-strip { align-self: stretch; margin-block-start: auto; padding-block-start: 2.5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; }
+  .cine-strip::before { content: ""; position: absolute; left: 0; right: 0; top: 2.5rem; border-top: 1px solid rgb(255 255 255 / .12); }
   .cine-strip a { border-bottom: 0; padding: 1rem .9rem 0 0; }
   .cine-strip a + a { padding-inline-start: .9rem; border-inline-start: 1px solid var(--line); }
 }
@@ -259,7 +261,7 @@ p { text-wrap: pretty; }
 @media (min-width: 64rem) and (max-width: 79.99rem) and (min-height: 36rem) {
   .cine { --px: min(72%, 50% + 17rem); }
   .cine-portrait { height: min(64svh, 36rem); }
-  .cine-title { font-size: clamp(3rem, .2rem + 5.6vw, 5rem); }
+  .cine-title { font-size: min(clamp(3rem, .2rem + 5.6vw, 5rem), 10.5svh); }
   .cine-copy { width: min(40rem, 56vw); }
   .cine-cards li { padding: .7rem .8rem; }
   .cine-cards b { font-size: .88rem; } .cine-cards span { font-size: .74rem; }
