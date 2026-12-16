@@ -1,9 +1,0 @@
-{
-  "note": "Frame counts are 0 until a real cinematic sequence is added. See README.txt.",
-  "range": [0, 0.45],
-  "focusX": 0.62,
-  "focusY": 0.3,
-  "maxDpr": 1.5,
-  "desktop": { "dir": "desktop", "prefix": "frame_", "start": 1, "pad": 3, "ext": "webp", "count": 0 },
-  "mobile": { "dir": "mobile", "prefix": "frame_", "start": 1, "pad": 3, "ext": "webp", "count": 0 }
-}

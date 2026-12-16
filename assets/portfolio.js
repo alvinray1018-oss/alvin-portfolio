@@ -1,15 +1,15 @@
 import { byId, reduceMotion } from "./demos/shared.js";
-import { setupHero } from "./demos/hero.js?v=cine-2";
-import { setupCinematic } from "./cinematic.js?v=cine-2";
-import { setupBeforeAfter } from "./demos/beforeafter.js?v=cine-2";
-import { setupCrm } from "./demos/crm.js?v=cine-2";
-import { setupLeads } from "./demos/leads.js?v=cine-2";
-import { setupReporting, SAMPLE_MONTHS } from "./demos/reporting.js?v=cine-2";
-import { setupEmail } from "./demos/email.js?v=cine-2";
-import { setupIntake } from "./demos/intake.js?v=cine-2";
-import { setupScheduler } from "./demos/scheduler.js?v=cine-2";
-import { setupFollowUps } from "./demos/followups.js?v=cine-2";
-import { setupLab } from "./demos/lab.js?v=cine-2";
+import { setupHero } from "./demos/hero.js?v=cine-6";
+import { setupCinematic } from "./cinematic.js?v=cine-6";
+import { setupBeforeAfter } from "./demos/beforeafter.js?v=cine-6";
+import { setupCrm } from "./demos/crm.js?v=cine-6";
+import { setupLeads } from "./demos/leads.js?v=cine-6";
+import { setupReporting, SAMPLE_MONTHS } from "./demos/reporting.js?v=cine-6";
+import { setupEmail } from "./demos/email.js?v=cine-6";
+import { setupIntake } from "./demos/intake.js?v=cine-6";
+import { setupScheduler } from "./demos/scheduler.js?v=cine-6";
+import { setupFollowUps } from "./demos/followups.js?v=cine-6";
+import { setupLab } from "./demos/lab.js?v=cine-6";
 
 const canWatch = "IntersectionObserver" in window;
 
@@ -95,7 +95,7 @@ function setupReveal() {
       entry.target.classList.add("shown");
       observer.unobserve(entry.target);
     }
-  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+  }, { rootMargin: "0px 0px 15% 0px", threshold: 0 }); // start just before the element enters, so nothing is blank mid-scroll
   for (const target of targets) {
     if (target.getBoundingClientRect().top < window.innerHeight) continue;
     const siblings = [...target.parentElement.children].filter((el) => el.matches(".svc, .project, .tool-group, .steps > li, .timeline > li"));

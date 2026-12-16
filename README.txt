@@ -3,6 +3,7 @@ ALVIN RAY DAVIS | OPERATIONS & WORKFLOW AUTOMATION PORTFOLIO
 Live site: https://alvinray1018-oss.github.io/alvin-portfolio/
 
 Rollback points:
+- backup/calm-video-hero: the play-once video hero (commit 69e520b)
 - backup/pre-cinematic: the premium version before the cinematic hero (commit a3d2e18)
 - backup/pre-premium-upgrade: the site before the December 2026 premium upgrade (commit b0376e3)
 - backup/pre-ops-redesign: the older creative and social media version
@@ -16,8 +17,8 @@ FILES
 index.html              All page content (semantic sections, no framework)
 assets/styles.css       Design tokens (top of file) and all component styles
 assets/portfolio.js     Page wiring: header, nav, filters, deep links, palette, contact form
-assets/cinematic.js     Cinematic hero: scroll drives five scenes; optional image sequence on canvas
-assets/cinematic/       Portrait cutout, sequence manifest and README (how to add real frames)
+assets/cinematic.js     Cinematic hero: one screen, not pinned; scroll gently drifts the light and layers
+assets/cinematic/       Portrait cutout in use; archive/ keeps the earlier video clip (unused)
 assets/demos/shared.js  Shared helpers (CSV export with formula-injection guard, waits, logs)
 assets/demos/hero.js    Hero inquiry console
 assets/demos/beforeafter.js  "From scattered tasks" before/after table
@@ -27,10 +28,9 @@ assets/demos/*.js       One module per work sample (crm, leads, reporting, email
 workflows/*.json        Real n8n exports with no credentials
 
 SMOKE TEST
-- Cinematic hero (desktop 1024px+ wide, motion allowed): scrolling the first
-  2.5 screens plays five scenes (intro, caption, records, workflow, hand-off).
-  Scrolling back reverses them. Skip intro jumps to the console. On phones,
-  tablets and with reduced motion it is a still, stacked composition.
+- Cinematic hero (one screen tall, no pinning): headline, buttons and three
+  info cards on the left, the portrait on the right. Scrolling drifts the
+  light a little; the portrait is a still. The console follows straight after.
 - Operations console (#console): three fictional inquiries run once, when first on screen (Run demo, Pause, Resume,
   Replay, Reset). It ends with 3 processed, 2 created, 1 updated, 2 drafts.
   With reduced motion on, it waits for Run demo.

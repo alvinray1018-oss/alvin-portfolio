@@ -179,121 +179,94 @@ p { text-wrap: pretty; }
 .console .section-head { max-width: 52rem; }
 
 /* ============ Cinematic hero ============ */
-/* Scene variables (--s2…--s5, --copy, --cap2…--cap5) are set by cinematic.js. Defaults show scene 1. */
-.cine { position: relative; margin-block-start: -4rem; --s2: 0; --s3: 0; --s4: 0; --s5: 0; --copy: 1; --cap2: 0; --cap3: 0; --cap4: 0; --cap5: 0; }
+/* One screen tall, not pinned. --p (0 at the top, 1 once scrolled away) is set by cinematic.js and only drifts light and layers. */
+.cine { position: relative; margin-block-start: -4rem; --p: 0; --edge: max(var(--gutter), calc(50% - 38rem)); }
 .cine-stage { position: relative; overflow: hidden; isolation: isolate; background: var(--bg); }
+/* Hand the hero to the next section without a hard line */
+.cine-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7rem; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg)); }
 
-/* Light: blue rim behind the subject, cyan and violet fill that shift with the scenes */
+/* Light: broad, diffused washes in the background (nothing traces the body outline) */
 .cine-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.cine-light i { position: absolute; border-radius: 50%; filter: blur(60px); }
-.cine-light .l1 { width: 46rem; height: 46rem; right: 6%; top: 8%; background: radial-gradient(closest-side, rgb(57 123 255 / .38), transparent); transform: translateX(calc(var(--s2) * -6vw)) scale(calc(1 + var(--s2) * .15)); }
-.cine-light .l2 { width: 30rem; height: 30rem; right: -6rem; top: 40%; background: radial-gradient(closest-side, rgb(50 212 255 / .22), transparent); opacity: calc(.6 + var(--s4) * .4); }
-.cine-light .l3 { width: 34rem; height: 34rem; left: 22%; bottom: -16rem; background: radial-gradient(closest-side, rgb(130 92 255 / .2), transparent); opacity: calc(.35 + var(--s3) * .65); }
-.cine-light .grid { inset: 0; border-radius: 0; filter: none; background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px); background-size: 4.5rem 4.5rem; mask-image: radial-gradient(55rem 34rem at 62% 45%, #000, transparent 72%); opacity: calc(.4 + var(--s4) * .6); }
-.cine-stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: rgb(5 7 11 / calc(var(--s5) * .55)); }
+.cine-light i { position: absolute; border-radius: 50%; filter: blur(80px); }
+.cine-light .l1 { width: 52rem; height: 44rem; left: calc(var(--px, 68%) - 26rem); top: 4%; background: radial-gradient(closest-side, rgb(57 123 255 / .24), rgb(57 123 255 / .08) 55%, transparent); transform: translateY(calc(var(--p) * 4rem)); }
+.cine-light .l2 { width: 30rem; height: 30rem; right: -8rem; top: 38%; background: radial-gradient(closest-side, rgb(50 212 255 / .1), transparent); }
+.cine-light .l3 { width: 36rem; height: 30rem; left: 8%; bottom: -14rem; background: radial-gradient(closest-side, rgb(130 92 255 / .13), transparent); transform: translateX(calc(var(--p) * 4rem)); }
+.cine-light .grid { inset: 0; border-radius: 0; filter: none; background-image: linear-gradient(rgb(255 255 255 / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .035) 1px, transparent 1px); background-size: 4.5rem 4.5rem; background-position: 0 calc(var(--p) * -5rem); mask-image: radial-gradient(50rem 32rem at 40% 40%, #000, transparent 72%); -webkit-mask-image: radial-gradient(50rem 32rem at 40% 40%, #000, transparent 72%); opacity: .55; }
 
-.cine-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
-.has-sequence .cine-portrait { visibility: hidden; }
-
-/* The portrait: Alvin's real photo, background removed, lit with CSS only */
+/* The portrait: Alvin's real photo, background removed. No outline glow; the blazer fades into the page. */
 .cine-portrait { position: relative; z-index: 0; margin: 0; }
-.cine-portrait img { width: 100%; height: auto; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22%); mask-image: linear-gradient(to top, transparent 0, #000 22%);
-  filter: drop-shadow(-6px -2px 10px rgb(57 123 255 / .42)) drop-shadow(8px -4px 14px rgb(50 212 255 / .2)); }
-.cine-portrait::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .55;
-  background: linear-gradient(100deg, rgb(57 123 255 / .55), transparent 28%, transparent 74%, rgb(50 212 255 / .45));
+.cine-portrait { -webkit-mask-image: linear-gradient(to top, transparent 0, rgb(0 0 0 / .35) 14%, #000 40%), linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to top, transparent 0, rgb(0 0 0 / .35) 14%, #000 40%), linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%); mask-composite: intersect; }
+.cine-portrait img { width: 100%; height: auto; filter: brightness(.97) saturate(.96); }
+/* A faint wash of the room's blue light across the subject (not the edge), so the photo sits in the scene */
+.cine-portrait::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .5;
+  background: linear-gradient(105deg, rgb(57 123 255 / .55), rgb(57 123 255 / .12) 45%, rgb(9 14 23 / .3));
   -webkit-mask: url("./cinematic/portrait-cutout.webp") center / contain no-repeat; mask: url("./cinematic/portrait-cutout.webp") center / contain no-repeat; }
 
+.cine-copy { position: relative; z-index: 3; }
 .cine-hey { display: inline-flex; align-items: center; gap: .6rem; color: var(--text-2); font-size: var(--step-1); font-weight: 500; }
 .cine-title { margin-block-start: .9rem; font-size: clamp(3rem, .6rem + 6vw, 6.4rem); font-weight: 800; line-height: .9; letter-spacing: -.06em; }
 .cine-title span { display: block; }
 @media (min-width: 64rem) { .cine-title span { white-space: nowrap; } }
 .cine-title span + span { width: fit-content; padding-inline-end: .06em; background: linear-gradient(90deg, #f8fafc 10%, #b9cdff 60%, #7fe4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cine-lede { max-width: 30rem; margin-block-start: 1.5rem; color: var(--text-2); font-size: var(--step-1); line-height: 1.55; }
+.cine-lede { max-width: 30rem; margin-block-start: 1.5rem; color: #c3cbd8; font-size: var(--step-1); line-height: 1.6; }
+.cine-copy .hero-actions { margin-block-start: 2rem; }
 
-.cine-cards { list-style: none; display: grid; gap: .55rem; }
-.cine-cards li { padding: .8rem 1rem; border: 1px solid rgb(255 255 255 / .1); border-radius: .8rem; background: linear-gradient(160deg, rgb(19 28 43 / .62), rgb(9 14 23 / .5)); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
-.cine-cards b { display: flex; align-items: center; gap: .5rem; font-size: .98rem; font-weight: 650; letter-spacing: -.01em; }
-.cine-cards span { display: block; margin-block-start: .1rem; color: var(--muted); font-size: .8rem; }
+/* At-a-glance cards: near-solid surfaces so they read anywhere */
+.cine-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; max-width: 37rem; margin-block-start: 2.4rem; }
+.cine-cards li { padding: .85rem 1rem; border: 1px solid rgb(255 255 255 / .14); border-radius: .85rem; background: linear-gradient(160deg, rgb(24 35 54 / .94), rgb(14 21 34 / .94)); box-shadow: 0 12px 30px -14px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .07); animation: card-in 700ms var(--ease) backwards; }
+.cine-cards li:nth-child(2) { animation-delay: 90ms; } .cine-cards li:nth-child(3) { animation-delay: 180ms; }
+.cine-cards b { display: flex; align-items: center; gap: .45rem; color: var(--text); font-size: .96rem; font-weight: 650; letter-spacing: -.01em; }
+.cine-cards span { display: block; margin-block-start: .15rem; color: #c3cbd8; font-size: .8rem; line-height: 1.35; }
+@keyframes card-in { from { opacity: 0; transform: translateY(.8rem); } }
 
-.cine-strip { display: grid; border-top: 1px solid var(--line); }
+.cine-strip { position: relative; z-index: 3; display: grid; border-top: 1px solid var(--line); }
 .cine-strip a { display: flex; align-items: baseline; gap: .7rem; padding: 1rem .2rem; color: var(--text-2); font-size: .95rem; font-weight: 550; text-decoration: none; border-bottom: 1px solid var(--line); transition: color var(--t-fast), background-color var(--t-fast); }
 .cine-strip a:hover { color: var(--text); background: rgb(57 123 255 / .06); }
 .cine-strip i { font: 500 .75rem/1 var(--mono); font-style: normal; color: var(--cyan); }
-.cine-skip, .cine-progress, .cine-records, .cine-flow, .cine-captions { display: none; }
 
-/* ----- Phones and tablets: one stacked composition, no pinning ----- */
+/* ----- Phones and tablets: one stacked composition ----- */
 @media (max-width: 63.99rem), (max-height: 35.99rem) {
   .cine-stage { display: flex; flex-direction: column; padding: 4.6rem var(--gutter) 1.5rem; }
-  .cine-portrait { align-self: flex-end; width: min(78vw, 24rem); margin-inline-end: -4vw; margin-block-end: -26%; }
-  .cine-copy { position: relative; z-index: 1; }
-  .cine-copy::before { content: ""; position: absolute; inset: -3rem calc(-1 * var(--gutter)) -1rem; z-index: -1; background: linear-gradient(to bottom, transparent, var(--bg) 4.5rem); }
-  .cine-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: 2rem; }
-  .cine-strip { margin-block-start: 1.5rem; }
+  .cine-stage::after { display: none; }
+  .cine-light .l1 { left: auto; right: -14rem; top: 0; }
+  .cine-portrait { --w: min(68vw, 21rem); align-self: flex-end; width: var(--w); margin-inline-end: -3vw; margin-block-end: calc(var(--w) * -.18); }
+  .cine-copy::before { content: ""; position: absolute; inset: -2rem calc(-1 * var(--gutter)) -1rem; z-index: -1; background: linear-gradient(to bottom, transparent, var(--bg) 4.5rem); }
+  .cine-cards { margin-block-start: 2rem; }
+  .cine-strip { margin-block-start: 1.5rem; grid-template-columns: 1fr 1fr; column-gap: .8rem; }
+  .cine-strip a { font-size: .85rem; padding: .75rem 0; }
+}
+@media (max-width: 30rem) {
+  .cine-cards { gap: .4rem; }
+  .cine-cards li { padding: .6rem .65rem; }
+  .cine-cards b { font-size: .8rem; } .cine-cards span { font-size: .72rem; }
 }
 @media (max-width: 22rem) { .cine-cards { grid-template-columns: 1fr; } }
+@media (max-width: 22.5rem) { .cine-title { font-size: 2.6rem; } .cine-title span { white-space: nowrap; } }
 
-/* ----- Desktop: full-viewport composition ----- */
+/* ----- Desktop: one screen; type on the left, portrait right of centre ----- */
 @media (min-width: 64rem) and (min-height: 36rem) {
-  .cine-stage { height: 100svh; min-height: 40rem; }
-  .cine-stage > * { position: absolute; }
-  .cine-portrait { left: min(66%, 50% + 12rem); bottom: 0; height: min(84svh, 48rem); aspect-ratio: 1; transform-origin: 50% 90%;
-    transform: translateX(calc(-50% - var(--s2) * 5vw)) scale(calc(1 + var(--s2) * .07)); opacity: calc(1 - var(--s3) * .3 - var(--s4) * .1); }
+  .cine { --px: min(70%, 50% + 16rem); }
+  .cine-stage { height: 100svh; min-height: 42rem; }
+  .cine-stage > .cine-portrait, .cine-stage > .cine-copy, .cine-stage > .cine-strip { position: absolute; }
+  .cine-portrait { left: var(--px); bottom: 3.2rem; height: min(72svh, 42rem); aspect-ratio: 1; transform: translate(-50%, calc(var(--p) * 3rem)); }
   .cine-portrait img { height: 100%; width: auto; }
-  .cine-copy { z-index: 3; left: max(var(--gutter), calc(50% - 38rem)); top: 50%; width: min(44rem, 52vw); transform: translateY(calc(-50% - var(--s2) * 3rem)); opacity: var(--copy); }
-  .cine-cards { z-index: 3; right: max(var(--gutter), calc(50% - 38rem)); top: 50%; width: 14.5rem; transform: translate(calc((1 - var(--copy)) * 3rem), -54%); opacity: var(--copy); }
-  .cine-cards li { animation: card-in 700ms var(--ease) backwards; }
-  .cine-cards li:nth-child(2) { animation-delay: 90ms; } .cine-cards li:nth-child(3) { animation-delay: 180ms; } .cine-cards li:nth-child(4) { animation-delay: 270ms; }
-  .cine-strip { z-index: 3; left: max(var(--gutter), calc(50% - 38rem)); right: max(var(--gutter), calc(50% - 38rem)); bottom: 1.4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top-color: rgb(255 255 255 / .12); }
+  .cine-copy { left: var(--edge); top: max(7.5rem, 16svh); width: min(44rem, 54vw); transform: translateY(calc(var(--p) * -2.5rem)); }
+  .cine-strip { left: var(--edge); right: var(--edge); bottom: 1.4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top-color: rgb(255 255 255 / .12); }
   .cine-strip a { border-bottom: 0; padding: 1rem .9rem 0 0; }
   .cine-strip a + a { padding-inline-start: .9rem; border-inline-start: 1px solid var(--line); }
 }
+/* Laptops: slightly smaller headline so it keeps clear of the face */
 @media (min-width: 64rem) and (max-width: 79.99rem) and (min-height: 36rem) {
-  .cine-cards { top: auto; bottom: 5.2rem; width: 25rem; grid-template-columns: 1fr 1fr; gap: .45rem; transform: translateX(calc((1 - var(--copy)) * 3rem)); }
-  .cine-cards li { padding: .55rem .75rem; }
-  .cine-cards b { font-size: .88rem; }
-  .cine-cards span { font-size: .74rem; }
+  .cine { --px: min(72%, 50% + 17rem); }
+  .cine-portrait { height: min(64svh, 36rem); }
+  .cine-title { font-size: clamp(3rem, .2rem + 5.6vw, 5rem); }
+  .cine-copy { width: min(40rem, 56vw); }
+  .cine-cards li { padding: .7rem .8rem; }
+  .cine-cards b { font-size: .88rem; } .cine-cards span { font-size: .74rem; }
 }
-@keyframes card-in { from { opacity: 0; transform: translateX(1.5rem); } }
-
-/* ----- Scroll story (desktop, motion allowed): the section gets taller and the stage sticks ----- */
-.cine.is-scroll { height: 250svh; }
-.cine.is-scroll .cine-stage { position: sticky; top: 0; }
-.cine.is-scroll .cine-skip { display: inline-flex; z-index: 4; align-items: center; gap: .6rem; left: max(var(--gutter), calc(50% - 38rem)); bottom: 5.4rem; padding: .4rem .8rem; border: 1px solid var(--line-2); border-radius: 99rem; background: rgb(5 7 11 / .5); color: var(--text-2); font-size: .78rem; font-weight: 600; text-decoration: none; opacity: calc(1 - var(--s5)); }
-.cine.is-scroll .cine-skip:hover { color: var(--text); border-color: var(--line-3); }
-.cine-skip i { position: relative; width: 1px; height: 1rem; background: rgb(255 255 255 / .2); overflow: hidden; }
-.cine-skip i::after { content: ""; position: absolute; left: 0; top: -50%; width: 1px; height: 50%; background: var(--cyan); animation: drip 1.8s var(--ease) infinite; }
-@keyframes drip { to { top: 100%; } }
-.cine.is-scroll .cine-progress { display: block; z-index: 4; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / .05); }
-.cine-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); transform-origin: 0 50%; transform: scaleX(0); }
-
-/* Captions for scenes 2 to 5: same place as the intro copy */
-.cine.is-scroll .cine-captions { display: block; z-index: 3; left: max(var(--gutter), calc(50% - 38rem)); top: 50%; width: min(34rem, 42vw); transform: translateY(-50%); pointer-events: none; }
-.cap { position: absolute; top: 50%; left: 0; transform: translateY(calc(-50% + (1 - var(--o)) * 1.5rem)); opacity: var(--o); font-size: clamp(2rem, 1rem + 2.6vw, 3.6rem); font-weight: 750; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
-.cap small { display: block; margin-block-end: 1rem; color: var(--cyan); font: 600 .82rem/1.2 var(--mono); letter-spacing: .02em; }
-.cap-2 { --o: var(--cap2); } .cap-3 { --o: var(--cap3); } .cap-4 { --o: var(--cap4); } .cap-5 { --o: var(--cap5); }
-
-/* Scene 3: loose messages collapse into a clean table */
-.cine.is-scroll .cine-records { display: block; z-index: 2; left: min(66%, 50% + 12rem); top: 73%; width: 26rem; transform: translateX(-46%); height: 0; opacity: calc(var(--cap3)); pointer-events: none; }
-.rec { position: absolute; left: 50%; top: 0; padding: .45rem .7rem; border: 1px dashed rgb(251 191 36 / .45); border-radius: .5rem; background: rgb(9 14 23 / .85); color: #fde68a; font: 500 .8rem/1.2 var(--mono); white-space: nowrap;
-  transform: translate(-50%, -50%) translate(calc(var(--x) * (1 - var(--s3)) * .32vw), calc(var(--y) * (1 - var(--s3)) * .28vh)) rotate(calc(var(--r) * (1 - var(--s3)) * 1deg)) scale(calc(1 - var(--s3) * .4));
-  opacity: calc(1 - var(--s3) * 1.6); }
-.rec-table { list-style: none; position: absolute; left: 50%; top: 0; width: 100%; transform: translate(-50%, -50%); opacity: clamp(0, (var(--s3) - .3) * 3, 1); border: 1px solid rgb(57 123 255 / .35); border-radius: .8rem; background: rgb(9 14 23 / .88); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .9), 0 0 60px -20px rgb(57 123 255 / .4); overflow: hidden; }
-.rec-table li { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: .8rem; align-items: center; padding: .7rem 1rem; border-top: 1px solid var(--line); font-size: .88rem; opacity: clamp(0, (var(--s3) - .35) * 3, 1); transform: translateY(calc((1 - clamp(0, (var(--s3) - .35) * 3, 1)) * .6rem)); }
-.rec-table li:first-child { border-top: 0; }
-.rec-table span { color: var(--muted); }
-.rec-table em { font-style: normal; font-size: .74rem; font-weight: 650; color: #a7f3d0; }
-.rec-table em.warn { color: #fde68a; }
-
-/* Scene 4: the workflow draws itself and a packet runs along it */
-.cine.is-scroll .cine-flow { display: block; z-index: 2; left: min(66%, 50% + 12rem); top: 77%; width: min(38rem, 42vw); transform: translate(-48%, -50%); opacity: var(--cap4); overflow: visible; }
-.flow-path { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--s4)); filter: drop-shadow(0 0 6px rgb(50 212 255 / .7)); }
-.flow-nodes g { opacity: clamp(.25, var(--s4) * 5 - var(--i) + .25, 1); }
-.flow-nodes rect { fill: #0b1422; stroke: rgb(57 123 255 / .7); stroke-width: 1.2; }
-.flow-nodes text { fill: var(--text); font: 600 13px var(--font); text-anchor: middle; }
-.flow-packet { fill: #fff; filter: drop-shadow(0 0 8px var(--cyan)); opacity: clamp(0, var(--s4) * 8, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .cine-cards li, .cine-skip i::after { animation: none; }
+  .cine-cards li { animation: none; }
 }
 
 /* Control panel */

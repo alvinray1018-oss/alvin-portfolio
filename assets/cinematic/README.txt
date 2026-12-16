@@ -1,20 +1,24 @@
-CINEMATIC IMAGE SEQUENCE
+CINEMATIC HERO ASSETS
 
-The hero currently uses portrait-cutout.webp (Alvin's real headshot with the
-background removed; the face is not altered) plus CSS lighting layers.
+In use
+  portrait-cutout.webp  Alvin's real headshot (assets/alvin-ray-davis.webp) with
+                        the background removed. Edges are a soft matte computed
+                        from the colour difference to the grey studio backdrop,
+                        with the backdrop colour removed from semi-transparent
+                        hair pixels. The face and clothing are not altered.
+                        The hero shows it as a still; nothing animates the face.
 
-To add a real scroll-controlled sequence:
-1. Make a short video of the portrait (for example with Google Flow,
-   image-to-video, 4 to 6 seconds, subtle camera push-in, no face changes).
-2. Extract frames (needs FFmpeg):
-   desktop, 1920 wide, 12 fps:
-     ffmpeg -i hero.mp4 -vf "fps=12,scale=1920:-2" -c:v libwebp -quality 72 desktop/frame_%03d.webp
-   mobile, 900 wide, 8 fps:
-     ffmpeg -i hero.mp4 -vf "fps=8,scale=900:-2" -c:v libwebp -quality 70 mobile/frame_%03d.webp
-3. Count the files and put the numbers in manifest.json ("count").
-4. Commit and push. The page loads frame 1 first, then the rest nearest to
-   the current scroll position, and skips any missing frame.
+Kept, not used by the page
+  archive/hero.webm, archive/hero.mp4
+                        3.1 s clip from Alvin's approved portrait video (source
+                        frames 60-134: turns to camera, ends on a smile), audio
+                        removed, 920x720.
+  archive/poster-start.webp, archive/poster-end.webp
+                        first and last frame of that clip.
 
-The sequence is not loaded when the visitor prefers reduced motion or has
-Save-Data on; the layered portrait is shown instead.
-Keep headings and buttons out of the video: the page draws them as HTML.
+In git history only (too large to keep in the live site)
+  The 96 desktop + 64 mobile WebP frames of the scroll-scrubbed version:
+  commit c756e7f, assets/cinematic/desktop and assets/cinematic/mobile.
+  The play-once video hero: branch backup/calm-video-hero (commit 69e520b).
+
+Keep headings and buttons out of any image or video: the page draws them as HTML.

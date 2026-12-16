@@ -1,5 +1,5 @@
 import { byId, logLine, resetNodes, wait, writeCell } from "./shared.js";
-import { classifyEmail } from "./triage.js?v=cine-2";
+import { classifyEmail } from "./triage.js?v=cine-6";
 
 const SAMPLES = [
   { from: "Grace, Brightside Dental", subject: "Invoice for November", body: "Hi, can you send the November invoice by tomorrow? Our accountant needs it urgently." },
